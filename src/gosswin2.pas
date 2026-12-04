@@ -26,347 +26,371 @@ uses gosswin;
 //## Note..................... ** This is an automatically generated unit, created by "gosswin.win__make_gosswin2_pas" **
 //## Library.................. dynamically loaded and managed 32/64 bit Windows api's (gosswin2.pas)
 //## Version.................. 4.00.545
-//## Items.................... 331
-//## Last Updated ............ 19jul2026
+//## Items.................... 346
+//## Last Updated ............ 22nov2026
 //## ==========================================================================================================================================================================================================================
 
 
 const
-   vwin____proccount                                     =331;//total number of Win32 api procs defined
-   vwin____ExpandEnvironmentStrings                      =0;
-   vwin____ChooseColor                                   =1;
-   vwin____GetSaveFileName                               =2;
-   vwin____GetOpenFileName                               =3;
-   vwin____RedrawWindow                                  =4;
-   vwin____CreatePopupMenu                               =5;
-   vwin____AppendMenu                                    =6;
-   vwin____GetSubMenu                                    =7;
-   vwin____GetMenuItemID                                 =8;
-   vwin____GetMenuItemCount                              =9;
-   vwin____CheckMenuItem                                 =10;
-   vwin____EnableMenuItem                                =11;
-   vwin____InsertMenuItem                                =12;
-   vwin____DestroyMenu                                   =13;
-   vwin____TrackPopupMenu                                =14;
-   vwin____GetFocus                                      =15;
-   vwin____SetFocus                                      =16;
-   vwin____GetParent                                     =17;
-   vwin____SetParent                                     =18;
-   vwin____CreateDirectory                               =19;
-   vwin____GetFileAttributes                             =20;
-   vwin____GetLocalTime                                  =21;
-   vwin____SetLocalTime                                  =22;
-   vwin____DeleteFile                                    =23;
-   vwin____MoveFile                                      =24;
-   vwin____SetFileAttributes                             =25;
-   vwin____GetBitmapBits                                 =26;
-   vwin____GetDIBits                                     =27;
-   vwin____IsClipboardFormatAvailable                    =28;
-   vwin____EmptyClipboard                                =29;
-   vwin____OpenClipboard                                 =30;
-   vwin____CloseClipboard                                =31;
-   vwin____GdiFlush                                      =32;
-   vwin____CreateCompatibleDC                            =33;
-   vwin____CreateDIBSection                              =34;
-   vwin____CreateCompatibleBitmap                        =35;
-   vwin____CreateBitmap                                  =36;
-   vwin____SetTextColor                                  =37;
-   vwin____SetBkColor                                    =38;
-   vwin____SetBkMode                                     =39;
-   vwin____CreateBrushIndirect                           =40;
-   vwin____MulDiv                                        =41;
-   vwin____GetSysColor                                   =42;
-   vwin____ExtTextOut                                    =43;
-   vwin____GetDesktopWindow                              =44;
-   vwin____HeapAlloc                                     =45;
-   vwin____HeapReAlloc                                   =46;
-   vwin____HeapSize                                      =47;
-   vwin____HeapFree                                      =48;
-   vwin____GlobalHandle                                  =49;
-   vwin____GlobalSize                                    =50;
-   vwin____GlobalFree                                    =51;
-   vwin____GlobalUnlock                                  =52;
-   vwin____GetClipboardData                              =53;
-   vwin____SetClipboardData                              =54;
-   vwin____GlobalLock                                    =55;
-   vwin____GlobalAlloc                                   =56;
-   vwin____GlobalReAlloc                                 =57;
-   vwin____LoadCursorFromFile                            =58;
-   vwin____SetSystemCursor                               =59;
-   vwin____CopyIcon                                      =60;
-   vwin____CopyImage                                     =61;
-   vwin____GetDefaultPrinter                             =62;
-   vwin____GetVersionEx                                  =63;
-   vwin____EnumPrinters                                  =64;
-   vwin____CreateIC                                      =65;
-   vwin____GetProfileString                              =66;
-   vwin____GetDC                                         =67;
-   vwin____GetVersion                                    =68;
-   vwin____EnumFonts                                     =69;
-   vwin____EnumFontFamiliesEx                            =70;
-   vwin____GetStockObject                                =71;
-   vwin____GetCurrentThread                              =72;
-   vwin____GetCurrentThreadId                            =73;
-   vwin____ClipCursor                                    =74;
-   vwin____GetClipCursor                                 =75;
-   vwin____GetCapture                                    =76;
-   vwin____SetCapture                                    =77;
-   vwin____ReleaseCapture                                =78;
-   vwin____PostMessage                                   =79;
-   vwin____GetActiveWindow                               =80;
-   vwin____ShowCursor                                    =81;
-   vwin____SetCursorPos                                  =82;
-   vwin____SetCursor                                     =83;
-   vwin____GetCursor                                     =84;
-   vwin____GetCursorPos                                  =85;
-   vwin____GetWindowText                                 =86;
-   vwin____GetWindowTextLength                           =87;
-   vwin____SetWindowText                                 =88;
-   vwin____GetModuleHandle                               =89;
-   vwin____GetWindowPlacement                            =90;
-   vwin____SetWindowPlacement                            =91;
-   vwin____GetTextExtentPoint                            =92;
-   vwin____TextOut                                       =93;
-   vwin____GetSysColorBrush                              =94;
-   vwin____CreateSolidBrush                              =95;
-   vwin____LoadIcon                                      =96;
-   vwin____LoadCursor                                    =97;
-   vwin____DestroyCursor                                 =98;
-   vwin____FillRect                                      =99;
-   vwin____FrameRect                                     =100;
-   vwin____InvalidateRect                                =101;
-   vwin____StretchBlt                                    =102;
-   vwin____GetClientwinrect                              =103;
-   vwin____GetWindowRect                                 =104;
-   vwin____GetClientRect                                 =105;
-   vwin____MoveWindow                                    =106;
-   vwin____SetWindowPos                                  =107;
-   vwin____DestroyWindow                                 =108;
-   vwin____ShowWindow                                    =109;
-   vwin____RegisterClassExA                              =110;
-   vwin____IsWindowVisible                               =111;
-   vwin____IsIconic                                      =112;
-   vwin____GetWindowDC                                   =113;
-   vwin____ReleaseDC                                     =114;
-   vwin____BeginPaint                                    =115;
-   vwin____EndPaint                                      =116;
-   vwin____SendMessage                                   =117;
-   vwin____EnumDisplaySettingsA                          =118;
-   vwin____CreateDC                                      =119;
-   vwin____DeleteDC                                      =120;
-   vwin____GetDeviceCaps                                 =121;
-   vwin____GetSystemMetrics                              =122;
-   vwin____CreateRectRgn                                 =123;
-   vwin____CreateRoundRectRgn                            =124;
-   vwin____GetRgnBox                                     =125;
-   vwin____SetWindowRgn                                  =126;
-   vwin____PostThreadMessage                             =127;
-   vwin____SetWindowLong32                               =128;
-   vwin____GetWindowLong32                               =129;
-   vwin____SetWindowLongPtr                              =130;
-   vwin____GetWindowLongPtr                              =131;
-   vwin____SetClassLong32                                =132;
-   vwin____SetClassLongPtr                               =133;
-   vwin____CallWindowProc                                =134;
-   vwin____SystemParametersInfo                          =135;
-   vwin____RegisterClipboardFormat                       =136;
-   vwin____CountClipboardFormats                         =137;
-   vwin____ClientToScreen                                =138;
-   vwin____ScreenToClient                                =139;
-   vwin____DragAcceptFiles                               =140;
-   vwin____DragQueryFile                                 =141;
-   vwin____DragFinish                                    =142;
-   vwin____SetTimer                                      =143;
-   vwin____KillTimer                                     =144;
-   vwin____WaitMessage                                   =145;
-   vwin____GetProcessHeap                                =146;
-   vwin____SetPriorityClass                              =147;
-   vwin____GetPriorityClass                              =148;
-   vwin____SetThreadPriority                             =149;
-   vwin____SetThreadPriorityBoost                        =150;
-   vwin____GetThreadPriority                             =151;
-   vwin____GetThreadPriorityBoost                        =152;
-   vwin____CoInitializeEx                                =153;
-   vwin____CoInitialize                                  =154;
-   vwin____CoUninitialize                                =155;
-   vwin____UiaRaiseNotificationEvent                     =156;
-   vwin____UiaHostProviderFromHwnd                       =157;
-   vwin____UiaRaiseAutomationEvent                       =158;
-   vwin____UiaRaiseAutomationPropertyChangedEvent        =159;
-   vwin____UiaReturnRawElementProvider                   =160;
-   vwin____UiaClientsAreListening                        =161;
-   vwin____NotifyWinEvent                                =162;
-   vwin____CreateStdAccessibleObject                     =163;
-   vwin____LresultFromObject                             =164;
-   vwin____IsEqualGUID                                   =165;
-   vwin____IsEqualIID                                    =166;
-   vwin____IsEqualCLSID                                  =167;
-   vwin____SysAllocString                                =168;
-   vwin____CreateMutexA                                  =169;
-   vwin____ReleaseMutex                                  =170;
-   vwin____WaitForSingleObject                           =171;
-   vwin____WaitForSingleObjectEx                         =172;
-   vwin____CreateEvent                                   =173;
-   vwin____SetEvent                                      =174;
-   vwin____ResetEvent                                    =175;
-   vwin____PulseEvent                                    =176;
-   vwin____InterlockedIncrement                          =177;
-   vwin____InterlockedDecrement                          =178;
-   vwin____GetFileVersionInfoSize                        =179;
-   vwin____GetFileVersionInfo                            =180;
-   vwin____VerQueryValue                                 =181;
-   vwin____GetCurrentProcessId                           =182;
-   vwin____ExitProcess                                   =183;
-   vwin____GetExitCodeProcess                            =184;
-   vwin____CreateThread                                  =185;
-   vwin____SuspendThread                                 =186;
-   vwin____ResumeThread                                  =187;
-   vwin____GetCurrentProcess                             =188;
-   vwin____GetLastError                                  =189;
-   vwin____GetStdHandle                                  =190;
-   vwin____SetStdHandle                                  =191;
-   vwin____GetConsoleScreenBufferInfo                    =192;
-   vwin____FillConsoleOutputCharacter                    =193;
-   vwin____FillConsoleOutputAttribute                    =194;
-   vwin____GetConsoleMode                                =195;
-   vwin____SetConsoleCursorPosition                      =196;
-   vwin____SetConsoleTitle                               =197;
-   vwin____SetConsoleCtrlHandler                         =198;
-   vwin____GetNumberOfConsoleInputEvents                 =199;
-   vwin____ReadConsoleInput                              =200;
-   vwin____GetMessage                                    =201;
-   vwin____PeekMessage                                   =202;
-   vwin____DispatchMessage                               =203;
-   vwin____TranslateMessage                              =204;
-   vwin____GetDriveType                                  =205;
-   vwin____SetErrorMode                                  =206;
-   vwin____ExitThread                                    =207;
-   vwin____TerminateThread                               =208;
-   vwin____QueryPerformanceCounter                       =209;
-   vwin____QueryPerformanceFrequency                     =210;
-   vwin____GetVolumeInformation                          =211;
-   vwin____GetShortPathName                              =212;
-   vwin____SHGetSpecialFolderLocation                    =213;
-   vwin____SHGetPathFromIDList                           =214;
-   vwin____GetWindowsDirectoryA                          =215;
-   vwin____GetSystemDirectoryA                           =216;
-   vwin____GetTempPathA                                  =217;
-   vwin____FlushFileBuffers                              =218;
-   vwin____CreateFile                                    =219;
-   vwin____GetFileSize                                   =220;
-   vwin____GetSystemTime                                 =221;
-   vwin____CloseHandle                                   =222;
-   vwin____GetFileInformationByHandle                    =223;
-   vwin____SetFilePointer                                =224;
-   vwin____SetEndOfFile                                  =225;
-   vwin____WriteFile                                     =226;
-   vwin____ReadFile                                      =227;
-   vwin____GetLogicalDrives                              =228;
-   vwin____FileTimeToLocalFileTime                       =229;
-   vwin____FileTimeToDosDateTime                         =230;
-   vwin____DefWindowProc                                 =231;
-   vwin____RegisterClass                                 =232;
-   vwin____RegisterClassA                                =233;
-   vwin____CreateWindowEx                                =234;
-   vwin____EnableWindow                                  =235;
-   vwin____IsWindowEnabled                               =236;
-   vwin____UpdateWindow                                  =237;
-   vwin____ShellExecute                                  =238;
-   vwin____ShellExecuteEx                                =239;
-   vwin____SHGetMalloc                                   =240;
-   vwin____CoCreateInstance                              =241;
-   vwin____GetObject                                     =242;
-   vwin____CreateFontIndirect                            =243;
-   vwin____SelectObject                                  =244;
-   vwin____DeleteObject                                  =245;
-   vwin____sleep                                         =246;
-   vwin____sleepex                                       =247;
-   vwin____RegConnectRegistry                            =248;
-   vwin___RegCreateKeyEx                                 =249;
-   vwin____RegOpenKey                                    =250;
-   vwin____RegCloseKey                                   =251;
-   vwin____RegDeleteKey                                  =252;
-   vwin____RegOpenKeyEx                                  =253;
-   vwin____RegQueryValueEx                               =254;
-   vwin____RegSetValueEx                                 =255;
-   vwin____StartServiceCtrlDispatcher                    =256;
-   vwin____RegisterServiceCtrlHandler                    =257;
-   vwin____SetServiceStatus                              =258;
-   vwin____OpenSCManager                                 =259;
-   vwin____CloseServiceHandle                            =260;
-   vwin____CreateService                                 =261;
-   vwin____OpenService                                   =262;
-   vwin____DeleteService                                 =263;
-   vwin____timeGetTime                                   =264;
-   vwin____timeSetEvent                                  =265;
-   vwin____timeKillEvent                                 =266;
-   vwin____timeBeginPeriod                               =267;
-   vwin____timeEndPeriod                                 =268;
-   vnet____WSAStartup                                    =269;
-   vnet____WSACleanup                                    =270;
-   vnet____wsaasyncselect                                =271;
-   vnet____WSAGetLastError                               =272;
-   vnet____makesocket                                    =273;
-   vnet____bind                                          =274;
-   vnet____listen                                        =275;
-   vnet____closesocket                                   =276;
-   vnet____getsockopt                                    =277;
-   vnet____accept                                        =278;
-   vnet____recv                                          =279;
-   vnet____send                                          =280;
-   vnet____getpeername                                   =281;
-   vnet____connect                                       =282;
-   vnet____ioctlsocket                                   =283;
-   vwin____FindFirstFile                                 =284;
-   vwin____FindNextFile                                  =285;
-   vwin____FindClose                                     =286;
-   vwin____RemoveDirectory                               =287;
-   vwin____waveOutGetDevCaps                             =288;
-   vwin____waveOutOpen                                   =289;
-   vwin____waveOutClose                                  =290;
-   vwin____waveOutPrepareHeader                          =291;
-   vwin____waveOutUnprepareHeader                        =292;
-   vwin____waveOutWrite                                  =293;
-   vwin____waveInOpen                                    =294;
-   vwin____waveInClose                                   =295;
-   vwin____waveInPrepareHeader                           =296;
-   vwin____waveInUnprepareHeader                         =297;
-   vwin____waveInAddBuffer                               =298;
-   vwin____waveInStart                                   =299;
-   vwin____waveInStop                                    =300;
-   vwin____waveInReset                                   =301;
-   vwin____midiOutGetNumDevs                             =302;
-   vwin____midiOutGetDevCaps                             =303;
-   vwin____midiOutOpen                                   =304;
-   vwin____midiOutClose                                  =305;
-   vwin____midiOutReset                                  =306;
-   vwin____midiOutShortMsg                               =307;
-   vwin____mciSendCommand                                =308;
-   vwin____mciGetErrorString                             =309;
-   vwin____waveOutGetVolume                              =310;
-   vwin____waveOutSetVolume                              =311;
-   vwin____midiOutGetVolume                              =312;
-   vwin____midiOutSetVolume                              =313;
-   vwin____auxSetVolume                                  =314;
-   vwin____auxGetVolume                                  =315;
-   vwin2____GetGuiResources                              =316;
-   vwin2____SetProcessDpiAwarenessContext                =317;
-   vwin2____GetMonitorInfo                               =318;
-   vwin2____EnumDisplayMonitors                          =319;
-   vwin2____GetDpiForMonitor                             =320;
-   vwin2____SetLayeredWindowAttributes                   =321;
-   vwin2____XInputGetState                               =322;
-   vwin2____XInputSetState                               =323;
-   vwin2____GetFileVersionInfoSize                       =324;
-   vwin2____GetFileVersionInfo                           =325;
-   vwin2____VerQueryValue                                =326;
-   vwin2____GetCurrentPackageFullName                    =327;
-   vwin2____GetDpiForWindow                              =328;
-   vwin2____GetDpiForSystem                              =329;
-   vwin2____GetClipboardSequenceNumber                   =330;
+   vwin____proccount                                     =346;//total number of Win32 api procs defined
+   vwin____SetMetaFileBitsEx                             =0;
+   vwin____SetMapMode                                    =1;
+   vwin____PlayMetaFile                                  =2;
+   vwin____DeleteMetaFile                                =3;
+   vwin____SetViewportExtEx                              =4;
+   vwin____SetEnhMetaFileBits                            =5;
+   vwin____GetEnhMetaFileHeader                          =6;
+   vwin____PlayEnhMetaFile                               =7;
+   vwin____DeleteEnhMetaFile                             =8;
+   vwin____ExpandEnvironmentStrings                      =9;
+   vwin____ChooseColor                                   =10;
+   vwin____GetSaveFileName                               =11;
+   vwin____GetOpenFileName                               =12;
+   vwin____RedrawWindow                                  =13;
+   vwin____CreatePopupMenu                               =14;
+   vwin____AppendMenu                                    =15;
+   vwin____GetSubMenu                                    =16;
+   vwin____GetMenuItemID                                 =17;
+   vwin____GetMenuItemCount                              =18;
+   vwin____CheckMenuItem                                 =19;
+   vwin____EnableMenuItem                                =20;
+   vwin____InsertMenuItem                                =21;
+   vwin____DestroyMenu                                   =22;
+   vwin____TrackPopupMenu                                =23;
+   vwin____GetFocus                                      =24;
+   vwin____SetFocus                                      =25;
+   vwin____GetParent                                     =26;
+   vwin____SetParent                                     =27;
+   vwin____CreateDirectory                               =28;
+   vwin____GetFileAttributes                             =29;
+   vwin____GetLocalTime                                  =30;
+   vwin____SetLocalTime                                  =31;
+   vwin____DeleteFile                                    =32;
+   vwin____MoveFile                                      =33;
+   vwin____SetFileAttributes                             =34;
+   vwin____GetBitmapBits                                 =35;
+   vwin____GetDIBits                                     =36;
+   vwin____IsClipboardFormatAvailable                    =37;
+   vwin____EmptyClipboard                                =38;
+   vwin____OpenClipboard                                 =39;
+   vwin____CloseClipboard                                =40;
+   vwin____GetClipboardSequenceNumber                    =41;
+   vwin____GdiFlush                                      =42;
+   vwin____CreateCompatibleDC                            =43;
+   vwin____CreateDIBSection                              =44;
+   vwin____CreateCompatibleBitmap                        =45;
+   vwin____CreateBitmap                                  =46;
+   vwin____SetTextColor                                  =47;
+   vwin____SetBkColor                                    =48;
+   vwin____SetBkMode                                     =49;
+   vwin____CreateBrushIndirect                           =50;
+   vwin____MulDiv                                        =51;
+   vwin____GetSysColor                                   =52;
+   vwin____ExtTextOut                                    =53;
+   vwin____GetDesktopWindow                              =54;
+   vwin____HeapAlloc                                     =55;
+   vwin____HeapReAlloc                                   =56;
+   vwin____HeapSize                                      =57;
+   vwin____HeapFree                                      =58;
+   vwin____GlobalHandle                                  =59;
+   vwin____GlobalSize                                    =60;
+   vwin____GlobalFree                                    =61;
+   vwin____GlobalUnlock                                  =62;
+   vwin____GetClipboardData                              =63;
+   vwin____SetClipboardData                              =64;
+   vwin____GlobalLock                                    =65;
+   vwin____GlobalAlloc                                   =66;
+   vwin____GlobalReAlloc                                 =67;
+   vwin____LoadCursorFromFile                            =68;
+   vwin____SetSystemCursor                               =69;
+   vwin____CopyIcon                                      =70;
+   vwin____CopyImage                                     =71;
+   vwin____GetDefaultPrinter                             =72;
+   vwin____GetVersionEx                                  =73;
+   vwin____EnumPrinters                                  =74;
+   vwin____CreateIC                                      =75;
+   vwin____GetProfileString                              =76;
+   vwin____GetDC                                         =77;
+   vwin____GetVersion                                    =78;
+   vwin____EnumFonts                                     =79;
+   vwin____EnumFontFamiliesEx                            =80;
+   vwin____GetStockObject                                =81;
+   vwin____GetCurrentThread                              =82;
+   vwin____GetCurrentThreadId                            =83;
+   vwin____ClipCursor                                    =84;
+   vwin____GetClipCursor                                 =85;
+   vwin____GetCapture                                    =86;
+   vwin____SetCapture                                    =87;
+   vwin____ReleaseCapture                                =88;
+   vwin____PostMessage                                   =89;
+   vwin____GetActiveWindow                               =90;
+   vwin____ShowCursor                                    =91;
+   vwin____SetCursorPos                                  =92;
+   vwin____SetCursor                                     =93;
+   vwin____GetCursor                                     =94;
+   vwin____GetCursorPos                                  =95;
+   vwin____GetWindowText                                 =96;
+   vwin____GetWindowTextLength                           =97;
+   vwin____SetWindowText                                 =98;
+   vwin____GetModuleHandle                               =99;
+   vwin____GetWindowPlacement                            =100;
+   vwin____SetWindowPlacement                            =101;
+   vwin____GetTextExtentPoint                            =102;
+   vwin____TextOut                                       =103;
+   vwin____GetSysColorBrush                              =104;
+   vwin____CreateSolidBrush                              =105;
+   vwin____LoadIcon                                      =106;
+   vwin____LoadCursor                                    =107;
+   vwin____DestroyCursor                                 =108;
+   vwin____FillRect                                      =109;
+   vwin____FrameRect                                     =110;
+   vwin____InvalidateRect                                =111;
+   vwin____StretchBlt                                    =112;
+   vwin____GetClientwinrect                              =113;
+   vwin____GetWindowRect                                 =114;
+   vwin____GetClientRect                                 =115;
+   vwin____MoveWindow                                    =116;
+   vwin____SetWindowPos                                  =117;
+   vwin____DestroyWindow                                 =118;
+   vwin____ShowWindow                                    =119;
+   vwin____RegisterClassExA                              =120;
+   vwin____IsWindowVisible                               =121;
+   vwin____IsIconic                                      =122;
+   vwin____GetWindowDC                                   =123;
+   vwin____ReleaseDC                                     =124;
+   vwin____BeginPaint                                    =125;
+   vwin____EndPaint                                      =126;
+   vwin____SendMessage                                   =127;
+   vwin____EnumDisplaySettingsA                          =128;
+   vwin____CreateDC                                      =129;
+   vwin____DeleteDC                                      =130;
+   vwin____GetDeviceCaps                                 =131;
+   vwin____GetSystemMetrics                              =132;
+   vwin____CreateRectRgn                                 =133;
+   vwin____CreateRoundRectRgn                            =134;
+   vwin____GetRgnBox                                     =135;
+   vwin____SetWindowRgn                                  =136;
+   vwin____PostThreadMessage                             =137;
+   vwin____SetWindowLong32                               =138;
+   vwin____GetWindowLong32                               =139;
+   vwin____SetWindowLongPtr                              =140;
+   vwin____GetWindowLongPtr                              =141;
+   vwin____SetClassLong32                                =142;
+   vwin____SetClassLongPtr                               =143;
+   vwin____CallWindowProc                                =144;
+   vwin____SystemParametersInfo                          =145;
+   vwin____RegisterClipboardFormat                       =146;
+   vwin____CountClipboardFormats                         =147;
+   vwin____ClientToScreen                                =148;
+   vwin____ScreenToClient                                =149;
+   vwin____DragAcceptFiles                               =150;
+   vwin____DragQueryFile                                 =151;
+   vwin____DragFinish                                    =152;
+   vwin____SetTimer                                      =153;
+   vwin____KillTimer                                     =154;
+   vwin____WaitMessage                                   =155;
+   vwin____GetProcessHeap                                =156;
+   vwin____SetPriorityClass                              =157;
+   vwin____GetPriorityClass                              =158;
+   vwin____SetThreadPriority                             =159;
+   vwin____SetThreadPriorityBoost                        =160;
+   vwin____GetThreadPriority                             =161;
+   vwin____GetThreadPriorityBoost                        =162;
+   vwin____CoInitializeEx                                =163;
+   vwin____CoInitialize                                  =164;
+   vwin____CoUninitialize                                =165;
+   vwin____UiaRaiseNotificationEvent                     =166;
+   vwin____UiaHostProviderFromHwnd                       =167;
+   vwin____UiaRaiseAutomationEvent                       =168;
+   vwin____UiaRaiseAutomationPropertyChangedEvent        =169;
+   vwin____UiaReturnRawElementProvider                   =170;
+   vwin____UiaClientsAreListening                        =171;
+   vwin____NotifyWinEvent                                =172;
+   vwin____CreateStdAccessibleObject                     =173;
+   vwin____LresultFromObject                             =174;
+   vwin____IsEqualGUID                                   =175;
+   vwin____IsEqualIID                                    =176;
+   vwin____IsEqualCLSID                                  =177;
+   vwin____SysAllocString                                =178;
+   vwin____CreateMutexA                                  =179;
+   vwin____ReleaseMutex                                  =180;
+   vwin____WaitForSingleObject                           =181;
+   vwin____WaitForSingleObjectEx                         =182;
+   vwin____CreateEvent                                   =183;
+   vwin____SetEvent                                      =184;
+   vwin____ResetEvent                                    =185;
+   vwin____PulseEvent                                    =186;
+   vwin____InterlockedIncrement                          =187;
+   vwin____InterlockedDecrement                          =188;
+   vwin____GetFileVersionInfoSize                        =189;
+   vwin____GetFileVersionInfo                            =190;
+   vwin____VerQueryValue                                 =191;
+   vwin____GetCurrentProcessId                           =192;
+   vwin____ExitProcess                                   =193;
+   vwin____GetExitCodeProcess                            =194;
+   vwin____CreateThread                                  =195;
+   vwin____SuspendThread                                 =196;
+   vwin____ResumeThread                                  =197;
+   vwin____GetCurrentProcess                             =198;
+   vwin____GetLastError                                  =199;
+   vwin____GetStdHandle                                  =200;
+   vwin____SetStdHandle                                  =201;
+   vwin____GetConsoleScreenBufferInfo                    =202;
+   vwin____FillConsoleOutputCharacter                    =203;
+   vwin____FillConsoleOutputAttribute                    =204;
+   vwin____GetConsoleMode                                =205;
+   vwin____SetConsoleCursorPosition                      =206;
+   vwin____SetConsoleTitle                               =207;
+   vwin____SetConsoleCtrlHandler                         =208;
+   vwin____GetNumberOfConsoleInputEvents                 =209;
+   vwin____ReadConsoleInput                              =210;
+   vwin____GetMessage                                    =211;
+   vwin____PeekMessage                                   =212;
+   vwin____DispatchMessage                               =213;
+   vwin____TranslateMessage                              =214;
+   vwin____GetDriveType                                  =215;
+   vwin____SetErrorMode                                  =216;
+   vwin____ExitThread                                    =217;
+   vwin____TerminateThread                               =218;
+   vwin____QueryPerformanceCounter                       =219;
+   vwin____QueryPerformanceFrequency                     =220;
+   vwin____GetVolumeInformation                          =221;
+   vwin____GetShortPathName                              =222;
+   vwin____SHGetSpecialFolderLocation                    =223;
+   vwin____SHGetPathFromIDList                           =224;
+   vwin____GetWindowsDirectoryA                          =225;
+   vwin____GetSystemDirectoryA                           =226;
+   vwin____GetTempPathA                                  =227;
+   vwin____FlushFileBuffers                              =228;
+   vwin____CreateFile                                    =229;
+   vwin____GetFileSize                                   =230;
+   vwin____GetSystemTime                                 =231;
+   vwin____CloseHandle                                   =232;
+   vwin____GetFileInformationByHandle                    =233;
+   vwin____SetFilePointer                                =234;
+   vwin____SetEndOfFile                                  =235;
+   vwin____WriteFile                                     =236;
+   vwin____ReadFile                                      =237;
+   vwin____GetLogicalDrives                              =238;
+   vwin____FileTimeToLocalFileTime                       =239;
+   vwin____FileTimeToDosDateTime                         =240;
+   vwin____DefWindowProc                                 =241;
+   vwin____RegisterClass                                 =242;
+   vwin____RegisterClassA                                =243;
+   vwin____CreateWindowEx                                =244;
+   vwin____EnableWindow                                  =245;
+   vwin____IsWindowEnabled                               =246;
+   vwin____UpdateWindow                                  =247;
+   vwin____ShellExecute                                  =248;
+   vwin____ShellExecuteEx                                =249;
+   vwin____SHGetMalloc                                   =250;
+   vwin____CoCreateInstance                              =251;
+   vwin____GetObject                                     =252;
+   vwin____CreateFontIndirect                            =253;
+   vwin____SelectObject                                  =254;
+   vwin____DeleteObject                                  =255;
+   vwin____sleep                                         =256;
+   vwin____sleepex                                       =257;
+   vwin____RegConnectRegistry                            =258;
+   vwin___RegCreateKeyEx                                 =259;
+   vwin____RegOpenKey                                    =260;
+   vwin____RegCloseKey                                   =261;
+   vwin____RegDeleteKey                                  =262;
+   vwin____RegOpenKeyEx                                  =263;
+   vwin____RegQueryValueEx                               =264;
+   vwin____RegSetValueEx                                 =265;
+   vwin____StartServiceCtrlDispatcher                    =266;
+   vwin____RegisterServiceCtrlHandler                    =267;
+   vwin____SetServiceStatus                              =268;
+   vwin____OpenSCManager                                 =269;
+   vwin____CloseServiceHandle                            =270;
+   vwin____CreateService                                 =271;
+   vwin____OpenService                                   =272;
+   vwin____DeleteService                                 =273;
+   vwin____timeGetTime                                   =274;
+   vwin____timeSetEvent                                  =275;
+   vwin____timeKillEvent                                 =276;
+   vwin____timeBeginPeriod                               =277;
+   vwin____timeEndPeriod                                 =278;
+   vnet____WSAStartup                                    =279;
+   vnet____WSACleanup                                    =280;
+   vnet____wsaasyncselect                                =281;
+   vnet____WSAGetLastError                               =282;
+   vnet____makesocket                                    =283;
+   vnet____bind                                          =284;
+   vnet____listen                                        =285;
+   vnet____closesocket                                   =286;
+   vnet____getsockopt                                    =287;
+   vnet____accept                                        =288;
+   vnet____recv                                          =289;
+   vnet____send                                          =290;
+   vnet____getpeername                                   =291;
+   vnet____connect                                       =292;
+   vnet____ioctlsocket                                   =293;
+   vwin____FindFirstFile                                 =294;
+   vwin____FindNextFile                                  =295;
+   vwin____FindClose                                     =296;
+   vwin____RemoveDirectory                               =297;
+   vwin____waveOutGetDevCaps                             =298;
+   vwin____waveOutOpen                                   =299;
+   vwin____waveOutClose                                  =300;
+   vwin____waveOutPrepareHeader                          =301;
+   vwin____waveOutUnprepareHeader                        =302;
+   vwin____waveOutWrite                                  =303;
+   vwin____waveInOpen                                    =304;
+   vwin____waveInClose                                   =305;
+   vwin____waveInPrepareHeader                           =306;
+   vwin____waveInUnprepareHeader                         =307;
+   vwin____waveInAddBuffer                               =308;
+   vwin____waveInStart                                   =309;
+   vwin____waveInStop                                    =310;
+   vwin____waveInReset                                   =311;
+   vwin____midiOutGetNumDevs                             =312;
+   vwin____midiOutGetDevCaps                             =313;
+   vwin____midiOutOpen                                   =314;
+   vwin____midiOutClose                                  =315;
+   vwin____midiOutReset                                  =316;
+   vwin____midiOutShortMsg                               =317;
+   vwin____mciSendCommand                                =318;
+   vwin____mciGetErrorString                             =319;
+   vwin____mciSendString                                 =320;
+   vwin____mciGetDeviceID                                =321;
+   vwin____waveOutGetVolume                              =322;
+   vwin____waveOutSetVolume                              =323;
+   vwin____midiOutGetVolume                              =324;
+   vwin____midiOutSetVolume                              =325;
+   vwin____auxSetVolume                                  =326;
+   vwin____auxGetVolume                                  =327;
+   vwin2____GetGuiResources                              =328;
+   vwin2____SetProcessDpiAwarenessContext                =329;
+   vwin2____GetMonitorInfo                               =330;
+   vwin2____EnumDisplayMonitors                          =331;
+   vwin2____GetDpiForMonitor                             =332;
+   vwin2____SetLayeredWindowAttributes                   =333;
+   vwin2____XInputGetState                               =334;
+   vwin2____XInputSetState                               =335;
+   vwin2____GetFileVersionInfoSize                       =336;
+   vwin2____GetFileVersionInfo                           =337;
+   vwin2____VerQueryValue                                =338;
+   vwin2____GetCurrentPackageFullName                    =339;
+   vwin2____GetDpiForWindow                              =340;
+   vwin2____GetDpiForSystem                              =341;
+   vwin2____GetClipboardSequenceNumber                   =342;
+   vwin2____MFStartup                                    =343;
+   vwin2____MFShutdown                                   =344;
+   vwin2____MFCreateAttributes                           =345;
 
 
 type
+   twin____SetMetaFileBitsEx                             =function(bufferLen:longint32;const buffer:pauto):hauto; stdcall;
+   twin____SetMapMode                                    =function(DC:hauto;p2:longint32):longint32; stdcall;
+   twin____PlayMetaFile                                  =function(DC:hauto;MF:hauto):bool; stdcall;
+   twin____DeleteMetaFile                                =function(p1:hauto):bool; stdcall;
+   twin____SetViewportExtEx                              =function(DC: hauto; XExt, YExt: longint32; Size:pauto):bool; stdcall;
+   twin____SetEnhMetaFileBits                            =function(bufferLen:longint32;const buffer:pauto):hauto; stdcall;
+   twin____GetEnhMetaFileHeader                          =function(MF: hauto; p2: longint32; headerInfo: pauto):longint32; stdcall;
+   twin____PlayEnhMetaFile                               =function(DC: hauto; MF:hauto; const p3: twinrect):bool; stdcall;
+   twin____DeleteEnhMetaFile                             =function(p1:hauto):bool; stdcall;
    twin____ExpandEnvironmentStrings                      =function(lpSrc: PAnsiChar; lpDst: PAnsiChar; nSize: DWORD32):dword32; stdcall;
    twin____ChooseColor                                   =function(var CC: TChooseColor):bool; stdcall;
    twin____GetSaveFileName                               =function(var OpenFile: TOpenFilename):bool; stdcall;
@@ -399,6 +423,7 @@ type
    twin____EmptyClipboard                                =function:bool; stdcall;
    twin____OpenClipboard                                 =function(hWndNewOwner: hauto):bool; stdcall;
    twin____CloseClipboard                                =function:bool; stdcall;
+   twin____GetClipboardSequenceNumber                    =function:longint32; stdcall;
    twin____GdiFlush                                      =function:bool; stdcall;
    twin____CreateCompatibleDC                            =function(DC: hauto):hauto; stdcall;
    twin____CreateDIBSection                              =function(DC: hauto; const p2: TBitmapInfoHeader; p3: uint32; var p4: pauto; p5: hauto; p6: dword32):hauto; stdcall;
@@ -675,8 +700,10 @@ type
    twin____midiOutClose                                  =function(hMidiOut: hauto):mmresult; stdcall;
    twin____midiOutReset                                  =function(hMidiOut: hauto):mmresult; stdcall;
    twin____midiOutShortMsg                               =function(const hMidiOut: hauto; const dwMsg: dword32):mmresult; stdcall;
-   twin____mciSendCommand                                =function(mciId:MCIDEVICEID;uMessage:uint32;dwParam1,dwParam2:dword32):mcierror; stdcall;
+   twin____mciSendCommand                                =function(mciId:MCIDEVICEID;uMessage:uint32;dwParam1,dwParam2:uauto):mcierror; stdcall;
    twin____mciGetErrorString                             =function(mcierr: MCIERROR; pszText: PChar; uLength: uint32):bool; stdcall;
+   twin____mciSendString                                 =function(lpstrCommand, lpstrReturnString: PChar; uReturnLength: UINT32; hWndCallback: hauto):mcierror; stdcall;
+   twin____mciGetDeviceID                                =function(pszDevice: PAnsiChar):uint32; stdcall;
    twin____waveOutGetVolume                              =function(hwo: longint; lpdwVolume: PDWORD):mmresult; stdcall;
    twin____waveOutSetVolume                              =function(hwo: longint; dwVolume: dword32):mmresult; stdcall;
    twin____midiOutGetVolume                              =function(hmo: longint; lpdwVolume: PDWORD):mmresult; stdcall;
@@ -684,7 +711,7 @@ type
    twin____auxSetVolume                                  =function(uDeviceID: uint32; dwVolume: dword32):mmresult; stdcall;
    twin____auxGetVolume                                  =function(uDeviceID: uint32; lpdwVolume: PDWORD):mmresult; stdcall;
    twin2____GetGuiResources                              =function(xhandle:hauto;flags:dword32):dword32; stdcall;
-   twin2____SetProcessDpiAwarenessContext                =function(inDPI_AWARENESS_CONTEXT:dword32):iauto; stdcall;
+   twin2____SetProcessDpiAwarenessContext                =function(inDPI_AWARENESS_CONTEXT:iauto):longbool; stdcall;
    twin2____GetMonitorInfo                               =function(Monitor:hauto;lpMonitorInfo:pmonitorinfo):iauto; stdcall;
    twin2____EnumDisplayMonitors                          =function(dc:hauto;lpcrect:pwinrect;userProc:PMonitorenumproc;dwData:msg_lparam):iauto; stdcall;
    twin2____GetDpiForMonitor                             =function(monitor:hauto;dpiType:longint;var dpiX,dpiY:uint32):iauto; stdcall;
@@ -698,9 +725,21 @@ type
    twin2____GetDpiForWindow                              =function(winHandle:hauto):longint; stdcall;
    twin2____GetDpiForSystem                              =function:longint; stdcall;
    twin2____GetClipboardSequenceNumber                   =function:longint; stdcall;
+   twin2____MFStartup                                    =function(Version: Cardinal; dwFlags: DWORD32):longint32; stdcall;
+   twin2____MFShutdown                                   =function:longint32; stdcall;
+   twin2____MFCreateAttributes                           =function(out ppMFAttributes: IMFAttributes; cInitialSize: UINT32):longint32; stdcall;
 
 
 function win____slotinfo(const xslot:longint;var dname,rvalue:longint;var pname:string;var xmisc:string):boolean;
+function win____SetMetaFileBitsEx(bufferLen:longint32;const buffer:pauto):hauto;
+function win____SetMapMode(DC:hauto;p2:longint32):longint32;
+function win____PlayMetaFile(DC:hauto;MF:hauto):bool;
+function win____DeleteMetaFile(p1:hauto):bool;
+function win____SetViewportExtEx(DC: hauto; XExt, YExt: longint32; Size:pauto):bool;
+function win____SetEnhMetaFileBits(bufferLen:longint32;const buffer:pauto):hauto;
+function win____GetEnhMetaFileHeader(MF: hauto; p2: longint32; headerInfo: pauto):longint32;
+function win____PlayEnhMetaFile(DC: hauto; MF:hauto; const p3: twinrect):bool;
+function win____DeleteEnhMetaFile(p1:hauto):bool;
 function win____ExpandEnvironmentStrings(lpSrc: PAnsiChar; lpDst: PAnsiChar; nSize: DWORD32):dword32;
 function win____ChooseColor(var CC: TChooseColor):bool;
 function win____GetSaveFileName(var OpenFile: TOpenFilename):bool;
@@ -733,6 +772,7 @@ function win____IsClipboardFormatAvailable(format: uint32):bool;
 function win____EmptyClipboard:bool;
 function win____OpenClipboard(hWndNewOwner: hauto):bool;
 function win____CloseClipboard:bool;
+function win____GetClipboardSequenceNumber:longint32;
 function win____GdiFlush:bool;
 function win____CreateCompatibleDC(DC: hauto):hauto;
 function win____CreateDIBSection(DC: hauto; const p2: TBitmapInfoHeader; p3: uint32; var p4: pauto; p5: hauto; p6: dword32):hauto;
@@ -1009,8 +1049,10 @@ function win____midiOutOpen(lphMidiOut: pauto; uDeviceID: uint32; dwCallback, dw
 function win____midiOutClose(hMidiOut: hauto):mmresult;
 function win____midiOutReset(hMidiOut: hauto):mmresult;
 function win____midiOutShortMsg(const hMidiOut: hauto; const dwMsg: dword32):mmresult;
-function win____mciSendCommand(mciId:MCIDEVICEID;uMessage:uint32;dwParam1,dwParam2:dword32):mcierror;
+function win____mciSendCommand(mciId:MCIDEVICEID;uMessage:uint32;dwParam1,dwParam2:uauto):mcierror;
 function win____mciGetErrorString(mcierr: MCIERROR; pszText: PChar; uLength: uint32):bool;
+function win____mciSendString(lpstrCommand, lpstrReturnString: PChar; uReturnLength: UINT32; hWndCallback: hauto):mcierror;
+function win____mciGetDeviceID(pszDevice: PAnsiChar):uint32;
 function win____waveOutGetVolume(hwo: longint; lpdwVolume: PDWORD):mmresult;
 function win____waveOutSetVolume(hwo: longint; dwVolume: dword32):mmresult;
 function win____midiOutGetVolume(hmo: longint; lpdwVolume: PDWORD):mmresult;
@@ -1018,7 +1060,7 @@ function win____midiOutSetVolume(hmo: longint; dwVolume: dword32):mmresult;
 function win____auxSetVolume(uDeviceID: uint32; dwVolume: dword32):mmresult;
 function win____auxGetVolume(uDeviceID: uint32; lpdwVolume: PDWORD):mmresult;
 function win2____GetGuiResources(xhandle:hauto;flags:dword32):dword32;
-function win2____SetProcessDpiAwarenessContext(inDPI_AWARENESS_CONTEXT:dword32):iauto;
+function win2____SetProcessDpiAwarenessContext(inDPI_AWARENESS_CONTEXT:iauto):longbool;
 function win2____GetMonitorInfo(Monitor:hauto;lpMonitorInfo:pmonitorinfo):iauto;
 function win2____EnumDisplayMonitors(dc:hauto;lpcrect:pwinrect;userProc:PMonitorenumproc;dwData:msg_lparam):iauto;
 function win2____GetDpiForMonitor(monitor:hauto;dpiType:longint;var dpiX,dpiY:uint32):iauto;
@@ -1032,6 +1074,9 @@ function win2____GetCurrentPackageFullName(var xPackageFullNameLen:longint;xOptN
 function win2____GetDpiForWindow(winHandle:hauto):longint;
 function win2____GetDpiForSystem:longint;
 function win2____GetClipboardSequenceNumber:longint;
+function win2____MFStartup(Version: Cardinal; dwFlags: DWORD32):longint32;
+function win2____MFShutdown:longint32;
+function win2____MFCreateAttributes(out ppMFAttributes: IMFAttributes; cInitialSize: UINT32):longint32;
 
 
 implementation
@@ -1069,6 +1114,15 @@ xmisc  :='';
 
 //get
 case xslot of
+vwin____SetMetaFileBitsEx                 :s3( 0              ,dgdi32         ,'SetMetaFileBitsEx'                );
+vwin____SetMapMode                        :s3( 0              ,dgdi32         ,'SetMapMode'                       );
+vwin____PlayMetaFile                      :s3( 0              ,dgdi32         ,'PlayMetaFile'                     );
+vwin____DeleteMetaFile                    :s3( 0              ,dgdi32         ,'DeleteMetaFile'                   );
+vwin____SetViewportExtEx                  :s3( 0              ,dgdi32         ,'SetViewportExtEx'                 );
+vwin____SetEnhMetaFileBits                :s3( 0              ,dgdi32         ,'SetEnhMetaFileBits'               );
+vwin____GetEnhMetaFileHeader              :s3( 0              ,dgdi32         ,'GetEnhMetaFileHeader'             );
+vwin____PlayEnhMetaFile                   :s3( 0              ,dgdi32         ,'PlayEnhMetaFile'                  );
+vwin____DeleteEnhMetaFile                 :s3( 0              ,dgdi32         ,'DeleteEnhMetaFile'                );
 vwin____ExpandEnvironmentStrings          :s3( 0              ,dkernel32      ,'ExpandEnvironmentStringsA'        );
 vwin____ChooseColor                       :s3( 0              ,dcomdlg32      ,'ChooseColorA'                     );
 vwin____GetSaveFileName                   :s3( 0              ,dcomdlg32      ,'GetSaveFileNameA'                 );
@@ -1101,6 +1155,7 @@ vwin____IsClipboardFormatAvailable        :s3( 0              ,duser32        ,'
 vwin____EmptyClipboard                    :s3( 0              ,duser32        ,'EmptyClipboard'                   );
 vwin____OpenClipboard                     :s3( 0              ,duser32        ,'OpenClipboard'                    );
 vwin____CloseClipboard                    :s3( 0              ,duser32        ,'CloseClipboard'                   );
+vwin____GetClipboardSequenceNumber        :s3( 0              ,duser32        ,'GetClipboardSequenceNumber'       );
 vwin____GdiFlush                          :s3( 0              ,dgdi32         ,'GdiFlush'                         );
 vwin____CreateCompatibleDC                :s3( 0              ,dgdi32         ,'CreateCompatibleDC'               );
 vwin____CreateDIBSection                  :s3( 0              ,dgdi32         ,'CreateDIBSection'                 );
@@ -1144,7 +1199,7 @@ vwin____GetStockObject                    :s3( 0              ,dgdi32         ,'
 vwin____GetCurrentThread                  :s3( 0              ,dkernel32      ,'GetCurrentThread'                 );
 vwin____GetCurrentThreadId                :s3( 0              ,dkernel32      ,'GetCurrentThreadId'               );
 vwin____ClipCursor                        :s3( 0              ,duser32        ,'ClipCursor'                       );
-vwin____GetClipCursor                     :s3( 0              ,duser32        ,'CloseClipboard'                   );
+vwin____GetClipCursor                     :s3( 0              ,duser32        ,'GetClipCursor'                    );
 vwin____GetCapture                        :s3( 0              ,duser32        ,'GetCapture'                       );
 vwin____SetCapture                        :s3( 0              ,duser32        ,'SetCapture'                       );
 vwin____ReleaseCapture                    :s3( 0              ,duser32        ,'ReleaseCapture'                   );
@@ -1379,6 +1434,8 @@ vwin____midiOutReset                      :s3( 0              ,dwinmm         ,'
 vwin____midiOutShortMsg                   :s3( 0              ,dwinmm         ,'midiOutShortMsg'                  );
 vwin____mciSendCommand                    :s3( 0              ,dwinmm         ,'mciSendCommandA'                  );
 vwin____mciGetErrorString                 :s3( 0              ,dwinmm         ,'mciGetErrorStringA'               );
+vwin____mciSendString                     :s3( 0              ,dwinmm         ,'mciSendStringA'                   );
+vwin____mciGetDeviceID                    :s3( 0              ,dwinmm         ,'mciGetDeviceIDA'                  );
 vwin____waveOutGetVolume                  :s3( 0              ,dwinmm         ,'waveOutGetVolume'                 );
 vwin____waveOutSetVolume                  :s3( 0              ,dwinmm         ,'waveOutSetVolume'                 );
 vwin____midiOutGetVolume                  :s3( 0              ,dwinmm         ,'midiOutGetVolume'                 );
@@ -1400,9 +1457,111 @@ vwin2____GetCurrentPackageFullName        :s3( 15700          ,dkernel32      ,'
 vwin2____GetDpiForWindow                  :s3( 0              ,duser32        ,'GetDpiForWindow'                  );
 vwin2____GetDpiForSystem                  :s3( 0              ,duser32        ,'GetDpiForSystem'                  );
 vwin2____GetClipboardSequenceNumber       :s3( 0              ,duser32        ,'GetClipboardSequenceNumber'       );
+vwin2____MFStartup                        :s3( 0              ,dmfplat        ,'MFStartup'                        );
+vwin2____MFShutdown                       :s3( 0              ,dmfplat        ,'MFShutdown'                       );
+vwin2____MFCreateAttributes               :s3( 0              ,dmfplat        ,'MFCreateAttributes'               );
 -1:;//placeholder
 end;//case
 
+end;
+
+
+//function win____SetMetaFileBitsEx(bufferLen:longint32;const buffer:pauto):hauto; stdcall; external gdi32 name 'SetMetaFileBitsEx';
+
+function win____SetMetaFileBitsEx(bufferLen:longint32;const buffer:pauto):hauto;
+var
+   a:pointer;
+begin
+if win__usehnd(result,vwin____SetMetaFileBitsEx,a) then result:=twin____SetMetaFileBitsEx(a)(bufferLen, buffer);
+win__dec;
+end;
+
+
+//function win____SetMapMode(DC:hauto;p2:longint32):longint32; stdcall; external gdi32 name 'SetMapMode';
+
+function win____SetMapMode(DC:hauto;p2:longint32):longint32;
+var
+   a:pointer;
+begin
+if win__useint(result,vwin____SetMapMode,a) then result:=twin____SetMapMode(a)(DC, p2);
+win__dec;
+end;
+
+
+//function win____PlayMetaFile(DC:hauto;MF:hauto):bool; stdcall; external gdi32 name 'PlayMetaFile';
+
+function win____PlayMetaFile(DC:hauto;MF:hauto):bool;
+var
+   a:pointer;
+begin
+if win__usebol(result,vwin____PlayMetaFile,a) then result:=twin____PlayMetaFile(a)(DC, MF);
+win__dec;
+end;
+
+
+//function win____DeleteMetaFile(p1:hauto): BOOL; stdcall; external gdi32 name 'DeleteMetaFile';
+
+function win____DeleteMetaFile(p1:hauto):bool;
+var
+   a:pointer;
+begin
+if win__usebol(result,vwin____DeleteMetaFile,a) then result:=twin____DeleteMetaFile(a)(p1);
+win__dec;
+end;
+
+
+//function win____SetViewportExtEx(DC: hauto; XExt, YExt: longint32; Size:pauto): BOOL; stdcall; external gdi32 name 'SetViewportExtEx';
+
+function win____SetViewportExtEx(DC: hauto; XExt, YExt: longint32; Size:pauto):bool;
+var
+   a:pointer;
+begin
+if win__usebol(result,vwin____SetViewportExtEx,a) then result:=twin____SetViewportExtEx(a)(DC, XExt, YExt, Size);
+win__dec;
+end;
+
+
+//function win____SetEnhMetaFileBits(bufferLen:longint32;const buffer:pauto):hauto; stdcall; external gdi32 name 'SetEnhMetaFileBits';
+
+function win____SetEnhMetaFileBits(bufferLen:longint32;const buffer:pauto):hauto;
+var
+   a:pointer;
+begin
+if win__usehnd(result,vwin____SetEnhMetaFileBits,a) then result:=twin____SetEnhMetaFileBits(a)(bufferLen, buffer);
+win__dec;
+end;
+
+
+//function win____GetEnhMetaFileHeader(MF: hauto; p2: longint32; headerInfo: pauto): longint32; stdcall; external gdi32 name 'GetEnhMetaFileHeader';
+
+function win____GetEnhMetaFileHeader(MF: hauto; p2: longint32; headerInfo: pauto):longint32;
+var
+   a:pointer;
+begin
+if win__useint(result,vwin____GetEnhMetaFileHeader,a) then result:=twin____GetEnhMetaFileHeader(a)(MF, p2, headerInfo);
+win__dec;
+end;
+
+
+//function win____PlayEnhMetaFile(DC: hauto; MF:hauto; const p3: twinrect): BOOL; stdcall; external gdi32 name 'PlayEnhMetaFile';
+
+function win____PlayEnhMetaFile(DC: hauto; MF:hauto; const p3: twinrect):bool;
+var
+   a:pointer;
+begin
+if win__usebol(result,vwin____PlayEnhMetaFile,a) then result:=twin____PlayEnhMetaFile(a)(DC, MF, p3);
+win__dec;
+end;
+
+
+//function win____DeleteEnhMetaFile(p1:hauto): BOOL; stdcall; external gdi32 name 'DeleteEnhMetaFile';
+
+function win____DeleteEnhMetaFile(p1:hauto):bool;
+var
+   a:pointer;
+begin
+if win__usebol(result,vwin____DeleteEnhMetaFile,a) then result:=twin____DeleteEnhMetaFile(a)(p1);
+win__dec;
 end;
 
 
@@ -1500,7 +1659,7 @@ function win____GetMenuItemID(hMenu: hauto; nPos: longint32):uint32;
 var
    a:pointer;
 begin
-if win__useint(result,vwin____GetMenuItemID,a) then result:=twin____GetMenuItemID(a)(hMenu, nPos);
+if win__useuint32(result,vwin____GetMenuItemID,a) then result:=twin____GetMenuItemID(a)(hMenu, nPos);
 win__dec;
 end;
 
@@ -1754,6 +1913,17 @@ var
    a:pointer;
 begin
 if win__usebol(result,vwin____CloseClipboard,a) then result:=twin____CloseClipboard(a);
+win__dec;
+end;
+
+
+//function win____GetClipboardSequenceNumber:longint32; stdcall;external user32 name 'GetClipboardSequenceNumber';//26oct2026;
+
+function win____GetClipboardSequenceNumber:longint32;
+var
+   a:pointer;
+begin
+if win__useint(result,vwin____GetClipboardSequenceNumber,a) then result:=twin____GetClipboardSequenceNumber(a);
 win__dec;
 end;
 
@@ -2231,7 +2401,7 @@ win__dec;
 end;
 
 
-//function win____GetClipCursor(var lpRect: twinrect): BOOL; stdcall; external user32 name 'CloseClipboard';
+//function win____GetClipCursor(var lpRect: twinrect): BOOL; stdcall; external user32 name 'GetClipCursor';//04aug2026;
 
 function win____GetClipCursor(var lpRect: twinrect):bool;
 var
@@ -2908,7 +3078,7 @@ function win____RegisterClipboardFormat(lpszFormat: PChar):uint32;
 var
    a:pointer;
 begin
-if win__useint(result,vwin____RegisterClipboardFormat,a) then result:=twin____RegisterClipboardFormat(a)(lpszFormat);
+if win__useuint32(result,vwin____RegisterClipboardFormat,a) then result:=twin____RegisterClipboardFormat(a)(lpszFormat);
 win__dec;
 end;
 
@@ -2963,7 +3133,7 @@ function win____DragQueryFile(Drop: hauto; FileIndex: uint32; FileName: PChar; c
 var
    a:pointer;
 begin
-if win__useint(result,vwin____DragQueryFile,a) then result:=twin____DragQueryFile(a)(Drop, FileIndex, FileName, cb);
+if win__useuint32(result,vwin____DragQueryFile,a) then result:=twin____DragQueryFile(a)(Drop, FileIndex, FileName, cb);
 win__dec;
 end;
 
@@ -2985,7 +3155,7 @@ function win____SetTimer(hWnd: hauto; nIDEvent, uElapse: uint32; lpTimerFunc: TF
 var
    a:pointer;
 begin
-if win__useint(result,vwin____SetTimer,a) then result:=twin____SetTimer(a)(hWnd, nIDEvent, uElapse, lpTimerFunc);
+if win__useuint32(result,vwin____SetTimer,a) then result:=twin____SetTimer(a)(hWnd, nIDEvent, uElapse, lpTimerFunc);
 win__dec;
 end;
 
@@ -3667,7 +3837,7 @@ function win____GetDriveType(lpRootPathName: PChar):uint32;
 var
    a:pointer;
 begin
-if win__useint(result,vwin____GetDriveType,a) then result:=twin____GetDriveType(a)(lpRootPathName);
+if win__useuint32(result,vwin____GetDriveType,a) then result:=twin____GetDriveType(a)(lpRootPathName);
 win__dec;
 end;
 
@@ -3678,7 +3848,7 @@ function win____SetErrorMode(uMode: uint32):uint32;
 var
    a:pointer;
 begin
-if win__useint(result,vwin____SetErrorMode,a) then result:=twin____SetErrorMode(a)(uMode);
+if win__useuint32(result,vwin____SetErrorMode,a) then result:=twin____SetErrorMode(a)(uMode);
 win__dec;
 end;
 
@@ -3777,7 +3947,7 @@ function win____GetWindowsDirectoryA(lpBuffer: PAnsiChar; uSize: uint32):uint32;
 var
    a:pointer;
 begin
-if win__useint(result,vwin____GetWindowsDirectoryA,a) then result:=twin____GetWindowsDirectoryA(a)(lpBuffer, uSize);
+if win__useuint32(result,vwin____GetWindowsDirectoryA,a) then result:=twin____GetWindowsDirectoryA(a)(lpBuffer, uSize);
 win__dec;
 end;
 
@@ -3788,7 +3958,7 @@ function win____GetSystemDirectoryA(lpBuffer: PAnsiChar; uSize: uint32):uint32;
 var
    a:pointer;
 begin
-if win__useint(result,vwin____GetSystemDirectoryA,a) then result:=twin____GetSystemDirectoryA(a)(lpBuffer, uSize);
+if win__useuint32(result,vwin____GetSystemDirectoryA,a) then result:=twin____GetSystemDirectoryA(a)(lpBuffer, uSize);
 win__dec;
 end;
 
@@ -4327,7 +4497,7 @@ function win____timeSetEvent(uDelay, uResolution: uint32;  lpFunction: TFNTimeCa
 var
    a:pointer;
 begin
-if win__useint(result,vwin____timeSetEvent,a) then result:=twin____timeSetEvent(a)(uDelay, uResolution, lpFunction, dwUser, uFlags);
+if win__useuint32(result,vwin____timeSetEvent,a) then result:=twin____timeSetEvent(a)(uDelay, uResolution, lpFunction, dwUser, uFlags);
 win__dec;
 end;
 
@@ -4338,7 +4508,7 @@ function win____timeKillEvent(uTimerID: uint32):uint32;
 var
    a:pointer;
 begin
-if win__useint(result,vwin____timeKillEvent,a) then result:=twin____timeKillEvent(a)(uTimerID);
+if win__useuint32(result,vwin____timeKillEvent,a) then result:=twin____timeKillEvent(a)(uTimerID);
 win__dec;
 end;
 
@@ -4734,7 +4904,7 @@ function win____midiOutGetNumDevs:uint32;
 var
    a:pointer;
 begin
-if win__useint(result,vwin____midiOutGetNumDevs,a) then result:=twin____midiOutGetNumDevs(a);
+if win__useuint32(result,vwin____midiOutGetNumDevs,a) then result:=twin____midiOutGetNumDevs(a);
 win__dec;
 end;
 
@@ -4794,9 +4964,9 @@ win__dec;
 end;
 
 
-//function win____mciSendCommand(mciId:MCIDEVICEID;uMessage:uint32;dwParam1,dwParam2:dword32):MCIERROR; stdcall; external winmm name 'mciSendCommandA';
+//function win____mciSendCommand(mciId:MCIDEVICEID;uMessage:uint32;dwParam1,dwParam2:uauto):MCIERROR; stdcall; external winmm name 'mciSendCommandA';
 
-function win____mciSendCommand(mciId:MCIDEVICEID;uMessage:uint32;dwParam1,dwParam2:dword32):mcierror;
+function win____mciSendCommand(mciId:MCIDEVICEID;uMessage:uint32;dwParam1,dwParam2:uauto):mcierror;
 var
    a:pointer;
 begin
@@ -4812,6 +4982,28 @@ var
    a:pointer;
 begin
 if win__usebol(result,vwin____mciGetErrorString,a) then result:=twin____mciGetErrorString(a)(mcierr, pszText, uLength);
+win__dec;
+end;
+
+
+//function win____mciSendString(lpstrCommand, lpstrReturnString: PChar; uReturnLength: UINT32; hWndCallback: hauto): MCIERROR; stdcall; external mmsyst name 'mciSendStringA';
+
+function win____mciSendString(lpstrCommand, lpstrReturnString: PChar; uReturnLength: UINT32; hWndCallback: hauto):mcierror;
+var
+   a:pointer;
+begin
+if win__useint(result,vwin____mciSendString,a) then result:=twin____mciSendString(a)(lpstrCommand, lpstrReturnString, uReturnLength, hWndCallback);
+win__dec;
+end;
+
+
+//function win____mciGetDeviceID(pszDevice: PAnsiChar):uint32; stdcall; external mmsyst name 'mciGetDeviceIDA';
+
+function win____mciGetDeviceID(pszDevice: PAnsiChar):uint32;
+var
+   a:pointer;
+begin
+if win__useuint32(result,vwin____mciGetDeviceID,a) then result:=twin____mciGetDeviceID(a)(pszDevice);
 win__dec;
 end;
 
@@ -4893,13 +5085,13 @@ win__dec;
 end;
 
 
-//function win2____SetProcessDpiAwarenessContext(inDPI_AWARENESS_CONTEXT:dword32):iauto; stdcall; external user32 name 'SetProcessDpiAwarenessContext';
+//function win2____SetProcessDpiAwarenessContext(inDPI_AWARENESS_CONTEXT:iauto):longbool; stdcall; external user32 name 'SetProcessDpiAwarenessContext';
 
-function win2____SetProcessDpiAwarenessContext(inDPI_AWARENESS_CONTEXT:dword32):iauto;
+function win2____SetProcessDpiAwarenessContext(inDPI_AWARENESS_CONTEXT:iauto):longbool;
 var
    a:pointer;
 begin
-if win__usehnd(result,vwin2____SetProcessDpiAwarenessContext,a) then result:=twin2____SetProcessDpiAwarenessContext(a)(inDPI_AWARENESS_CONTEXT);
+if win__usebol(result,vwin2____SetProcessDpiAwarenessContext,a) then result:=twin2____SetProcessDpiAwarenessContext(a)(inDPI_AWARENESS_CONTEXT);
 win__dec;
 end;
 
@@ -5043,6 +5235,39 @@ var
    a:pointer;
 begin
 if win__useint(result,vwin2____GetClipboardSequenceNumber,a) then result:=twin2____GetClipboardSequenceNumber(a);
+win__dec;
+end;
+
+
+//function win2____MFStartup(Version: Cardinal; dwFlags: DWORD32):longint32; stdcall; external mfplat name 'MFStartup';
+
+function win2____MFStartup(Version: Cardinal; dwFlags: DWORD32):longint32;
+var
+   a:pointer;
+begin
+if win__useint(result,vwin2____MFStartup,a) then result:=twin2____MFStartup(a)(Version, dwFlags);
+win__dec;
+end;
+
+
+//function win2____MFShutdown:longint32; stdcall; external mfplat name 'MFShutdown';
+
+function win2____MFShutdown:longint32;
+var
+   a:pointer;
+begin
+if win__useint(result,vwin2____MFShutdown,a) then result:=twin2____MFShutdown(a);
+win__dec;
+end;
+
+
+//function win2____MFCreateAttributes(out ppMFAttributes: IMFAttributes; cInitialSize: UINT32):longint32; stdcall; external mfplat name 'MFCreateAttributes';
+
+function win2____MFCreateAttributes(out ppMFAttributes: IMFAttributes; cInitialSize: UINT32):longint32;
+var
+   a:pointer;
+begin
+if win__useint(result,vwin2____MFCreateAttributes,a) then result:=twin2____MFCreateAttributes(a)(ppMFAttributes, cInitialSize);
 win__dec;
 end;
 

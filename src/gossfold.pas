@@ -6,7 +6,7 @@ interface
 {$ifdef gui2} {$define gui}  {$define jpeg} {$endif}
 {$ifdef gui} {$define snd} {$endif}
 {$ifdef con3} {$define con2} {$define net} {$define ipsec} {$endif}
-{$ifdef con2} {$define jpeg} {$endif}
+{$ifdef con2} {$define con} {$define jpeg} {$endif}//09oct2026
 {$ifdef WIN64}{$define 64bit}{$endif}
 {$ifdef fpc} {$mode delphi}{$define laz} {$define d3laz} {$undef d3} {$else} {$define d3} {$define d`3laz} {$undef laz} {$endif}
 uses gossmake, gossroot, {$ifdef gui}gossgui, gosstext,{$endif} {$ifdef snd}gosssnd,{$endif} gosswin, gosswin2, gossio, gossimg, gossnet, gossfast, gossteps{$ifdef gamecore}, gossgame ,gamefiles{$endif};
@@ -31,21 +31,25 @@ uses gossmake, gossroot, {$ifdef gui}gossgui, gosstext,{$endif} {$ifdef snd}goss
 //##
 //## ==========================================================================================================================================================================================================================
 //## Library.................. Virtual folder(s) and file viewer(s) for interactive archive support
-//## Version.................. 1.00.4325 (+21)
+//## Version.................. 1.00.4440 (+43)
 //## Items.................... 19
-//## Last Updated ............ 30jul2026, 28jun2026, 25jun2026, 19jun2026, 16jun2026, 14jun2026, 13jun2026, 08jun2026, 07jun2026, 25may2026
-//## Lines of Code............ 13,000+
+//## Last Updated ............ 05sep2026, 02sep2026, 30aug2026, 30jul2026, 28jun2026, 25jun2026, 19jun2026, 16jun2026, 14jun2026, 13jun2026, 08jun2026, 07jun2026, 25may2026
+//## Lines of Code............ 13,500+
 //## Origin .................. Human generated and maintained
 //##
 //## main.pas ................ App specific code
 //## gossdat.pas ............. App specific icons and help documents
+//## gossdoc.pas ............. Multi-format document procs for decoding/encoding document formats
+//## gossepub.pas ............ EPUB generator
 //## gossfast.pas ............ FastDraw - rapid render graphic procs
-//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gamefiles.pas ........... Built-in file(s) for GameCore (optional)
+//## gossfold.pas ............ Virtual folder(s) and file viewer(s) for interactive archive support
+//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gossgui.pas ............. GUI management and controls
 //## gossimg.pas ............. Multi-format graphic procs for 8, 24 and 32 bit images with IO support
 //## gossio.pas .............. File IO and low level file/folder/disk/data format procs
 //## gossjpg.pas ............. JPEG IO (read/write jpeg image data via third party libraries)
+//## gossmake.pas ............ Dynamic content generators for interactive archive support
 //## gossnet.pas ............. Networking - ip filtering, socket management etc
 //## gossroot.pas ............ App startup and control (GUI, console and service)
 //## gosssnd.pas ............. Sound, audio, midi and midi based chimes
@@ -58,13 +62,13 @@ uses gossmake, gossroot, {$ifdef gui}gossgui, gosstext,{$endif} {$ifdef snd}goss
 //## ==========================================================================================================================================================================================================================
 //## | Name                   | Hierarchy         | Version   | Date        | Update history / brief description of function
 //## |------------------------|-------------------|-----------|-------------|--------------------------------------------------------
-//## | tfolderhub             | tbasicscroll      | 1.00.461  | 14jun2026   | Interactive list of folders of "tfolderbase" class - 06jun2026, 29may2026, 26may2026, 25may2026
+//## | tfolderhub             | tbasicscroll      | 1.00.486  | 02sep2026   | Interactive list of folders of "tfolderbase" class - 30aug2026, 14jun2026, 06jun2026, 29may2026, 26may2026, 25may2026
 //## | tfolderbase            | tbasicscroll      | 1.00.1011 | 14jun2026   | Folder base class -> high capacity file support - 06jun2026, 05jun2026, 29may2026, 26may2026, 25may2026
 //## | tfolderhome            | tfolderbase       | 1.00.146  | 30jul2026   | Home folder -> root folder which lists other folders as sub-folders and optional system files (about/readme/license) - 14jun2026, 06jun2026, 29may2026, 26may2026
 //## | tfoldertest            | tfolderbase       | 1.00.011  | 06jun2026   | Test folder - 29may2026
-//## | tfolderarchive         | tfolderbase       | 1.00.022  | 06jun2026   | Archive folder -> contents based on "archivefiles.pas" unit - 29may2026, 26may2026, 25may2026
+//## | tfolderarchive         | tfolderbase       | 1.00.025  | 30aug2026   | Archive folder -> contents based on "archivefiles.pas" unit - 06jun2026, 29may2026, 26may2026, 25may2026
 //## | tfoldercursor          | tfolderbase       | 1.00.096  | 13jun2026   | Cursor folder - > contents dynamically generated by "tmakecursor" - 06jun2026, 29may2026, 26may2026, 25may2026
-//## | tfolderwallpaper       | tfolderbase       | 1.00.002  | 06jun2026   | Wallpaper folder - > placeholder for now - 29may2026, 27may2026
+//## | tfolderwallpaper       | tfolderbase       | 1.00.070  | 02sep2026   | Wallpaper folder - > contents dynamically generated by "tmakewallpaper" - 06jun2026, 29may2026, 27may2026
 //## | tfilehub               | tbasicscroll      | 1.00.252  | 14jun2026   | Interactive list of file viewers - 13jun2026, 06jun2026, 29may2026, 27may2026
 //## | tfilebase              | tbasicscroll      | 1.00.224  | 06jun2026   | File base class -> generic content viewer - 05jun2026, 02jun2026, 29may2026, 27may2026
 //## | tfileblank             | tfilebase         | 1.00.010  | 06jun2026   | Blank file viewer -> shown when current file format is not supported - 29may2026, 27may2026
@@ -163,7 +167,7 @@ type
    tfilemidi          =class;
 
    tmaskmode          =( mm_default ,mm_all ,mm_simple ,mm_custom ,mm_custom2 );
-   tdatatype          =( dt_none ,dt_folder ,dt_text ,dt_cursor ,dt_image ,dt_sprite ,dt_midi ,dt_music ,dt_cursorScheme, dt_binary );
+   tdatatype          =( dt_none ,dt_folder ,dt_text ,dt_cursor ,dt_image ,dt_sprite ,dt_midi ,dt_music ,dt_cursorScheme ,dt_wallpaper ,dt_binary );
    titemtype          =( it_file ,it_folder ,it_none );
    tsetmonitor        =( sm_one, sm_all );
    tsetcursor         =( sc_arrow ,sc_hand );
@@ -328,7 +332,7 @@ type
     function  ntest      (const xname:string)                           :tfoldertest;
     function  narchive   (const xname:string)                           :tfolderarchive;
     function  ncursors   (const xclass:tcursorclass;const xname:string) :tfoldercursor;
-    function  nwallpapers(const xname:string)                           :tfolderwallpaper;
+    function  nwallpapers(const xname:string;const xtepColor:longint32;const wemList:string):tfolderwallpaper;
     procedure nfinish;
 
     //new -> cursors
@@ -344,6 +348,10 @@ type
     procedure ncursorsPink(const clist:array of tcursorclass);
     procedure ncursorsCustom0(const clist:array of tcursorclass;const cc_from:longint32);
     procedure ncursorsCustom(const clist:array of tcursorclass;const cc_from,cc_to:longint32);
+
+    //new -> wallpapers
+    procedure nwallpapersAll(const xname:string);
+
 
     //start -> call after all "folders" have been created
     procedure start(const xIncludeSysFiles:boolean);
@@ -579,7 +587,7 @@ type
     property  folderhub                                                 :tfolderhub         read ifolderhub;
     function  empty                                                     :boolean;           virtual;
     property  showing                                                   :boolean            read ishowing;
-
+    
     //settings
     function  settings                                                   :string;           virtual;
     procedure setsettings(const x:string);                                                  virtual;
@@ -746,6 +754,7 @@ type
     //core file functions -> not restricted by mask -> full file range
     function  full__filename (const xindex,xsubfileID:longint32)                            :string;           override;
     function  full__filesize (const xindex,xsubfileID:longint32)                            :longint32;        override;
+    function  full__filesize2(const xsubindex,xsubfileID:longint32;var xisApproximate:boolean):longint32;      override;
     function  full__filetep  (const xindex,xsubfileID:longint32)                            :longint32;        override;
     function  full__filecolor(const xindex,xsubfileID:longint32)                            :longint32;        override;
     function  full__fromfile (const xindex,xsubfileID:longint32;const xdata:tstr8)          :boolean;          override;
@@ -799,8 +808,12 @@ type
 
 
 {tfolderwallpaper}
+//9999999999999999999999999999999999999999999999
    tfolderwallpaper=class(tfolderbase)
    private
+
+    icore             :tmakewallpaper;
+    iclassname        :string;
 
    public
 
@@ -808,15 +821,24 @@ type
     procedure on__create;                                                                   override;
     procedure on__destroy;                                                                  override;
 
+    //information
+    property  classname                                                                     :string            read iclassname;
+
+    //makelist
+    procedure makelist(const xtepColor:longint32;const wemList:string);
+
     //core file functions -> not restricted by mask -> full file range
+    function  full__datatype(const xindex,xsubfileID:longint32)                             :tdatatype;        override;//04sep2026
     function  full__cansubFileID(const xsubfileID:longint32)                                :boolean;          override;
     function  full__findindex(const xindex,xsubfileID:longint32;var dfullindex:longint32)   :boolean;          override;
     function  full__filename (const xindex,xsubfileID:longint32)                            :string;           override;
     function  full__filesize (const xindex,xsubfileID:longint32)                            :longint32;        override;
+    function  full__filesize2(const xindex,xsubfileID:longint32;var xisApproximate:boolean) :longint32;        override;
     function  full__filecolor(const xindex,xsubfileID:longint32)                            :longint32;        override;
     function  full__fromfile (const xindex,xsubfileID:longint32;const xdata:tstr8)          :boolean;          override;
 
    end;
+
 
 {tfilehub}
    tfilehub=class(tbasicscroll)
@@ -836,7 +858,8 @@ type
     ifolderhub               :tfolderhub;//pointer only
     imasterplaying           :boolean;
     fonsync                  :tnotifyevent;
-
+    iwallpaper_changeId      :longint32;
+    
     procedure xupdatebuttons;
     procedure __onclick(sender:tobject);
     procedure xcmd(const xcode2:string);
@@ -1483,7 +1506,6 @@ type
 
 
 {tmanagedata}
-//9999999999999999999999
    tmanagedataevent=procedure(sender:tobject;xpromptForCustomName:boolean) of object;
    tmanagedata=class(tbasictoolbar)
    private
@@ -1497,6 +1519,8 @@ type
     icanmanageBackground     :boolean;
     itimer250                :longint64;
     ilasthub                 :tfilehub;
+    isep                     :longint32;
+    isep2                    :longint32;
 
     fon__cursorInstall       :tmanagedataevent;
 
@@ -1532,7 +1556,6 @@ type
 
 
 {tmanagecustomcursorcolors}
-//mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm//????????????????
    tmanagecustomcursorcolors=class(tbasicscroll)
    private
 
@@ -1576,6 +1599,30 @@ type
    end;
 
 
+{tmanagecustomwallpapereffects}
+   tmanagecustomwallpapereffects=class(tbasicscroll)
+   private
+
+    itimer100         :longint64;
+    itimer500         :longint64;
+    tbar              :tbasictoolbar;
+    ilastChangeId     :longint32;
+
+
+    procedure xupdatebuttons;
+    procedure xcmd(const xcode2:string);
+
+   public
+
+    //create
+    constructor create2(xparent:tobject;xscroll,xstart:boolean);                                               override;
+    destructor  destroy;                                                                                       override;
+    procedure   _ontimer(sender:tobject);                                                                      override;
+    procedure   on__click(sender:tobject);
+
+   end;
+
+
 //support procs ----------------------------------------------------------------
 
 function dt__label(const x:tdatatype):string;//14jun2026
@@ -1609,6 +1656,7 @@ dt_sprite             :s('Sprite');
 dt_midi               :s('Midi Music');
 dt_music              :s('Music');
 dt_cursorScheme       :s('Cursor Scheme');
+dt_wallpaper          :s('Wallpaper');//04sep2026
 dt_binary             :s('Binary');
 else                   s('Binary');
 end;//case
@@ -2275,7 +2323,7 @@ begin
 if istarted then
    begin
 
-   setsettings( io__fromfilestr2( settingsFilename ) );
+   setsettings( io__fromfilestrb( settingsFilename ) );
 
    isettingsREF       :=settings;
 
@@ -2782,10 +2830,54 @@ end;//cindex
 
 end;
 
-function  tfolderhub.nwallpapers(const xname:string):tfolderwallpaper;
+function  tfolderhub.nwallpapers(const xname:string;const xtepColor:longint32;const wemList:string):tfolderwallpaper;
 begin
 
 result      :=tfolderwallpaper.create( self ,strdefb(xname,'Wallpapers') ,0 );
+result.makeList( xtepColor ,wemList );
+
+end;
+
+procedure tfolderhub.nwallpapersAll(const xname:string);
+
+   procedure xadd(const xtepColor:longint32;const xstyle:string);
+   var
+      p               :longint32;
+      n               :string;
+      c               :char;
+      v               :string;
+
+   begin
+
+   //init
+   n                  :=xname;
+
+   for p:=1 to low__len32(xstyle) do
+   begin
+
+   c                  :=xstyle[ p - 1 + stroffset ];
+   v                  :=wem__name( c );
+
+   if (v<>'') then n:=n + insstr('__',n<>'') + v;
+
+   end;//p
+
+   //get
+   nwallpapers( n ,xtepColor ,xstyle );
+
+   end;
+
+begin
+
+xadd( rgba__int(255,34,239,255) ,'' );
+xadd( clred ,wem_mix1 );
+xadd( clred ,wem_mix2 );
+xadd( clred ,wem_mix3 );
+xadd( cllime ,wem_mix4 );
+xadd( cllime ,wem_mix5 );
+xadd( clyellow ,wem_skew1 );
+xadd( clyellow ,wem_skew2 );
+xadd( clyellow ,wem_skew3 );
 
 end;
 
@@ -3133,7 +3225,7 @@ if (slowms64>=itimer500) then
    end;
 
 //current folder timer
-if (iitemindex>=0) and (iitemindex<pred(fcount)) then
+if (iitemindex>=0) and (iitemindex<fcount) then//fixed: 30aug2026
    begin
 
    flist[iitemindex].on__roottimer;
@@ -3302,6 +3394,7 @@ if (ifilehub.fileCurrent<>nil) then
    begin
 
    case ifilehub.fileCurrent.datatype of
+   dt_wallpaper       :result:=sd_image;
    dt_cursorScheme    :result:=low__aorb( sd_cursorScheme ,sd_cursorSchemeAnimated ,ifilehub.fileCurrent.animated );
    dt_cursor          :result:=low__aorb( sd_image        ,sd_imageAnimated        ,ifilehub.fileCurrent.animated );
    dt_image           :result:=low__aorb( sd_image        ,sd_imageAnimated        ,ifilehub.fileCurrent.animated );
@@ -3914,6 +4007,7 @@ inherited create;
 //ouserfilename
 ouserfilename         :='';//off - use with care
 
+
 //name
 iname                 :=io__safename( xname );//can be nil
 
@@ -4179,7 +4273,7 @@ begin
 if imade then
    begin
 
-   setsettings( io__fromfilestr2( settingsFilename ) );
+   setsettings( io__fromfilestrb( settingsFilename ) );
 
    isettingsREF       :=settings;
 
@@ -5031,6 +5125,7 @@ else begin
       end
 
    end;//p
+
 
    //set
    isubcount          :=dcount;
@@ -6035,14 +6130,26 @@ end;
 
 function  tfolderarchive.full__filesize(const xindex,xsubfileID:longint32):longint32;
 var
-   xdatalen:longint32;
-   xdata:pointer;
-   xcompressed:boolean;
-   xpathname:string;
+   bol1               :boolean;
 
 begin
 
-if (not imade) or (not full__cansubFileID(xsubfileID)) or  (not archiveFiles.storage__findfile( xindex ,xdata ,xdatalen ,result ,xcompressed ,xpathname )) then
+result                :=full__filesize2(xindex,xsubfileID,bol1);
+
+end;
+
+function  tfolderarchive.full__filesize2(const xsubindex,xsubfileID:longint32;var xisApproximate:boolean):longint32;//30aug2026
+var
+   xdatalen           :longint32;
+   xdata              :pointer;
+   xcompressed        :boolean;
+   xpathname          :string;
+
+begin
+
+xisApproximate        :=false;
+
+if (not imade) or (not full__cansubFileID(xsubfileID)) or  (not archiveFiles.storage__findfile( xsubindex ,xdata ,xdatalen ,result ,xcompressed ,xpathname )) then
    begin
 
    result   :=0;
@@ -6531,18 +6638,41 @@ end;
 
 
 //## tfolderwallpaper ##########################################################
-
 procedure tfolderwallpaper.on__create;
 begin
 
-                                                                  //pre-fill for max-speed
-make( 0 ,tepFolder20 ,clYellow ,'*.jpg;*.png;' ,'*.jpg;*.png;' );
+icore                 :=tmakewallpaper.create;
 
 end;
 
 procedure tfolderwallpaper.on__destroy;
 begin
 
+freeobj( @icore );
+
+end;
+
+procedure tfolderwallpaper.makelist(const xtepColor:longint32;const wemList:string);
+begin
+
+icore.makelist( wemList );
+                                                               //pre-fill for max-speed
+make( icore.file__count ,tepFolder20 ,xtepColor ,'*.jpg;*.png;' ,'*.jpg;*.png;' );
+
+end;
+
+function tfolderwallpaper.full__datatype(const xindex,xsubfileID:longint32):tdatatype;
+begin
+
+result      :=inherited full__datatype(xindex,xsubfileID);
+
+//override
+if (result=dt_image) then
+   begin
+
+   result   :=dt_wallpaper;//engages more detailed toolbar options, e.g. wallpaper based effects editing - 04sep2026
+
+   end;
 
 end;
 
@@ -6557,7 +6687,7 @@ function  tfolderwallpaper.full__findindex(const xindex,xsubfileID:longint32;var
 begin
 
 //defaults
-result                :=true;
+result                :=imade and (xindex>=0) and (xindex<ifullcount) and (xsubfileID=0);
 dfullindex            :=xindex;
 
 end;
@@ -6571,7 +6701,7 @@ begin
 if imade and full__findindex( xindex, xsubfileID ,dindex ) then
    begin
 
-   result   :='';
+   result   :=icore.file__name( dindex );
 
    end
 
@@ -6585,20 +6715,31 @@ end;
 
 function  tfolderwallpaper.full__filesize(const xindex,xsubfileID:longint32):longint32;
 var
-   dindex:longint32;
+   xisApproximate     :boolean;
+
+begin
+
+result                :=full__filesize2( xindex ,xsubfileID ,xisApproximate );
+
+end;
+
+function  tfolderwallpaper.full__filesize2(const xindex,xsubfileID:longint32;var xisApproximate:boolean):longint32;
+var
+   dindex             :longint32;
 
 begin
 
 if imade and full__findindex( xindex, xsubfileID ,dindex ) then
    begin
 
-   result   :=0;
+   result             :=icore.file__size2( dindex ,xisApproximate );
 
    end
 
 else begin
 
-   result:=0;
+   xisApproximate     :=false;
+   result             :=0;
 
    end;
 
@@ -6622,10 +6763,29 @@ else result:=clnone;
 end;
 
 function  tfolderwallpaper.full__fromfile(const xindex,xsubfileID:longint32;const xdata:tstr8):boolean;
+var
+   dindex             :longint32;
+
 begin
 
 //defaults
-result      :=inherited full__fromfile( xindex ,xsubFileID, xdata );
+result      :=false;
+
+//clear
+if (xdata<>nil) then xdata.clear
+else                 exit;
+
+//get
+if imade and full__findindex( xindex, xsubfileID ,dindex ) then
+   begin
+
+   //get
+   result             :=icore.file__data( dindex ,xdata );
+
+   //clear on error
+   if not result then xdata.clear;
+
+   end;
 
 end;
 
@@ -6930,6 +7090,7 @@ ifirstload            :=true;
 ifolderhub            :=nil;
 imasterplaying        :=false;
 fonsync               :=nil;
+iwallpaper_changeId   :=0;
 
 //controls
 
@@ -7255,7 +7416,7 @@ begin
 if istarted then
    begin
 
-   setsettings( io__fromfilestr2( settingsFilename ) );
+   setsettings( io__fromfilestrb( settingsFilename ) );
 
    isettingsREF       :=settings;
 
@@ -7415,7 +7576,20 @@ if (fcount<=0)                              then exit;
 if ifolderhub.folderSeeking then exit;
 
 //.filename has not changed
-if not low__setstr( ilastref ,bolstr(ifolderhub.folderisempty)+'|'+filename(0) ) then exit;
+if not low__setstr( ilastref ,bolstr(ifolderhub.folderisempty)+'|'+filename(0) ) then
+   begin
+
+
+   //automatic reload for special data types - 04sep2026 -----------------------
+   
+   case datatype(0) of
+
+   dt_wallpaper       :if not wallpaper__changed(iwallpaper_changeId) then exit;
+   else                exit;
+
+   end;//case
+
+   end;
 
 //defaults
 xempty      :=ifolderhub.folderisempty;
@@ -8101,7 +8275,7 @@ begin
 if imade then
    begin
 
-   setsettings( io__fromfilestr2( settingsFilename ) );
+   setsettings( io__fromfilestrb( settingsFilename ) );
 
    isettingsREF       :=settings;
 
@@ -8736,7 +8910,7 @@ end;
 function  tfileimage.canloaddatatype(const xdatatype:tdatatype):boolean;
 begin
 
-result      :=(xdatatype=dt_image) or (xdatatype=dt_cursor);
+result      :=(xdatatype=dt_image) or (xdatatype=dt_cursor) or (xdatatype=dt_wallpaper);
 
 end;
 
@@ -11518,7 +11692,7 @@ function tmanagecursor.fromfile(const xindex:tsetcursor;const xfilename:string):
 begin
 
 case canfromfile(xindex) and xisFilename(xfilename) of
-true:result :=fromstr( xindex ,io__fromfilestr2(xfilename) );
+true:result :=fromstr( xindex ,io__fromfilestrb(xfilename) );
 else result :=false;
 end;//case
 
@@ -11678,7 +11852,7 @@ wlast                 :=filename[ xindex ];
 if strmatch( wlast ,xtempfile( xindex ) ) then
    begin
 
-   dlast              :=io__fromfilestr2( xtempfile( xindex ) );
+   dlast              :=io__fromfilestrb( xtempfile( xindex ) );
    wlast              :='';
 
    end;
@@ -12019,7 +12193,7 @@ function tmanagebackground.fromfile(const xmode:tsetmonitor;const xfilename:stri
 begin
 
 case canfromfile(xmode) and xisFilename(xfilename) of
-true:result :=fromstr( xmode ,io__fromfilestr2(xfilename) );
+true:result :=fromstr( xmode ,io__fromfilestrb(xfilename) );
 else result :=false;
 end;//case
 
@@ -12101,7 +12275,7 @@ if (a<>nil) then str__free(@a);
 
 end;
 
-//mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm//xxxxxxxxxxxxxxxxxxxxxxxxxxx//??????????????????????????????????
+
 //## tmanagecustomcursorcolors #################################################
 
 constructor tmanagecustomcursorcolors.create2(xparent:tobject;xscroll,xstart:boolean);
@@ -12164,7 +12338,7 @@ add('Speed',tepPlay20,0,'speed' ,
 
 add('Mirror',tepMirror20,0,'mirror' ,
  'Mirror Cursor|'+
- 'Flip cursor(s) horrizontally'+
+ 'Flip cursor(s) horizontally'+
  '');
 
 end;
@@ -12508,6 +12682,266 @@ else if (sender = ibody3) then body3  :=xval;
 end;
 
 
+//## tmanagecustomwallpapereffects #############################################
+
+constructor tmanagecustomwallpapereffects.create2(xparent:tobject;xscroll,xstart:boolean);
+
+   function nc(const n,xhelp:string;const x:tbasiccontrol):tbasiccolor;
+   begin
+
+   result                       :=x.ncolor('','');
+
+   with result do
+   begin
+
+   oshaderange                  :=false;
+   opopcolor                    :=true;
+   caption                      :=n;
+   help                         :=xhelp;
+
+   end;
+
+   end;
+
+begin
+
+//self
+inherited create2(xparent,xscroll,xstart);
+
+//vars
+oautoheight                     :=true;
+itimer100                       :=slowms64;
+itimer500                       :=slowms64;
+ilastChangeId                   :=0;
+
+//controls
+xcols.style                     :=bcLeftToRight;
+xcols.omakeautoheight           :=true;
+
+with xcols.makecol(0,50,false) do
+begin
+
+tbar                            :=xtoolbar;
+
+with tbar do
+begin
+
+add('Mirror',tepMirror20,0,'mirror' ,
+ 'Wallpaper Effect - Mirror|'+
+ 'Flip wallpaper horizontally'+
+ '');
+
+addsep;
+
+add('Brightness',tepNew20,0,'brightness' ,
+ 'Wallpaper Effect - Brightness|'+
+ 'Adjust wallpaper brightness from 50% to 200%'+
+ '');
+
+ add('Fade',tepNew20,0,'fade' ,
+ 'Wallpaper Effect - Fade|'+
+ 'Fade wallpaper: Left, right, top, bottom, or off'+
+ '');
+
+add('Pixelate',tepNew20,0,'pixelate' ,
+ 'Wallpaper Effect - Pixelate|'+
+ 'Pixelate wallpaper: 32x32 px, 64x64 px, 128x128 px, or off'+
+ '');
+
+addsep;
+
+add('All Off',tepClose20,0,'alloff',
+ 'Wallpaper Effects|'+
+ 'Turn off all wallpaper effects'+
+ '');
+
+end;
+
+end;
+
+//load custom effects
+wallpaper__customeffects_load;
+
+//events
+tbar.onclick                    :=on__click;
+
+//start
+if xstart then start;
+
+end;
+
+destructor tmanagecustomwallpapereffects.destroy;
+begin
+try
+
+//save custom effects
+wallpaper__customeffects_save;
+
+//self
+inherited destroy;
+
+except;end;
+end;
+
+procedure tmanagecustomwallpapereffects.xupdatebuttons;
+var
+   p                         :longint32;
+   xok                       :boolean;
+
+begin
+
+//get
+with tbar do
+begin
+
+bmarked2 ['mirror']          :=wallpaper__mirror;
+
+bmarked2 ['fade']            :=(wallpaper__fade<>0);
+bmarked2 ['pixelate']        :=(wallpaper__pixelate<>0);
+bmarked2 ['brightness']      :=(wallpaper__brightness<>0);
+
+bflash2 ['fade']             :=(wallpaper__fade<>0);
+bflash2 ['pixelate']         :=(wallpaper__pixelate<>0);
+bflash2 ['brightness']       :=(wallpaper__brightness<>0);
+
+bcap2['fade']                :='Fade: '+wallpaper__fadeLabel( wallpaper__fade );
+bcap2['pixelate']            :='Pixelate: '+wallpaper__pixelateLabel( wallpaper__pixelate );
+bcap2['brightness']          :='Brightness: '+wallpaper__brightnessLabel( wallpaper__brightness );
+
+benabled2['alloff']          :=wallpaper__mirror or (wallpaper__fade<>0) or (wallpaper__pixelate<>0) or (wallpaper__brightness<>0);
+
+end;
+
+end;
+
+procedure tmanagecustomwallpapereffects.on__click(sender:tobject);
+begin
+
+if (sender is tbasictoolbar)    then xcmd( (sender as tbasictoolbar).ocode2 );
+
+end;
+
+procedure tmanagecustomwallpapereffects.xcmd(const xcode2:string);
+var
+   xresult            :boolean;
+   v                  :string;
+   v32                :longint32;
+   i                  :longint32;
+
+   function mv(const x:string):boolean;
+   begin
+
+   result   :=strm(xcode2,x,v,v32);
+
+   end;
+
+   function m(const x:string):boolean;
+   begin
+
+   result   :=strmatch(x,xcode2);
+
+   end;
+
+begin
+
+
+//defaults
+xresult               :=true;
+v                     :='';
+v32                   :=0;
+
+
+//get
+if mv('mirror') then
+   begin
+
+   wallpaper__setmirror( not wallpaper__mirror )
+
+   end
+
+else if mv('fade') then
+   begin
+
+   i                  :=succ(wallpaper__fade);
+   if (i>wallpaper__fadeMax) then i:=0;
+   wallpaper__setfade( i );
+
+   end
+
+else if mv('pixelate') then
+   begin
+
+   i                  :=succ(wallpaper__pixelate);
+   if (i>wallpaper__pixelateMax) then i:=0;
+   wallpaper__setpixelate( i );
+
+   end
+
+else if mv('brightness') then
+   begin
+
+   i                  :=succ(wallpaper__brightness);
+   if (i>wallpaper__brightnessMax) then i:=0;
+   wallpaper__setbrightness( i );
+
+   end
+
+else if mv('alloff') then
+   begin
+
+   wallpaper__alloff;
+
+   end;
+
+//finish
+xupdatebuttons;
+
+end;
+
+procedure tmanagecustomwallpapereffects._ontimer(sender:tobject);
+var
+   xmustupdate        :boolean;
+
+begin
+
+//defaults
+xmustupdate           :=false;
+
+//self
+inherited _ontimer(sender);
+
+//itimer100
+if (slowms64>=itimer100) then
+   begin
+
+   //detect changes
+   if wallpaper__changed( ilastChangeId ) then
+      begin
+
+      xmustupdate     :=true;
+
+      end;
+
+   //reset
+   itimer100:=add64(slowms64,100);
+
+   end;
+
+//itimer500
+if (slowms64>=itimer500) or xmustupdate then
+   begin
+
+   //xupdatebuttons
+   xupdatebuttons;
+
+   //reset
+   itimer500:=add64(slowms64,500);
+
+   end;
+
+end;
+
+
 //## tmanagedata ###############################################################
 
 constructor tmanagedata.create2(xparent:tobject;xstart:boolean);
@@ -12549,7 +12983,7 @@ add('PNG',tepImage20,0,'cursor.png',
  '|Some old versions of Windows may not support PNG cursors.  In addition, when enabled, this option will slow down processing due to realtime compression.'+
  '');
 
-addSep;
+isep:=addSep;
 
 add('Install',tepSaveAS20,0,'cursor.install',
  'Install'+
@@ -12569,7 +13003,7 @@ add('Install 2',tepSaveAS20,0,'cursor.install2',
  '|*|Your cursor scheme will now be active.'+
  '');
 
-addSep;
+isep2:=addSep;
 
 //was: add('Set as Arrow (Select)',tepArrow20,0,'cursor.setarrow',
 add('Set as Arrow',tepArrow20,0,'cursor.setarrow',
@@ -12831,6 +13265,9 @@ bvisible2[ 'cursor.install'            ]         :=icanmanageCursorINF and assig
 bvisible2[ 'cursor.install2'           ]         :=icanmanageCursorINF and assigned(on__cursorInstall);//inf files only
 bvisible2[ 'cursor.png'                ]         :=icanmanageCursor or icanmanageCursorINF;
 bvisible2[ 'cursor.wantsize'           ]         :=icanmanageCursorINF;//25jun2026
+bvisible [ isep                        ]         :=icanmanageCursor or icanmanageCursorINF;//04sep2026
+bvisible [ isep2                       ]         :=icanmanageCursor or icanmanageCursorINF;
+
 
 benabled2[ 'cursor.setarrow'           ]         :=icanmanageCursor;
 benabled2[ 'cursor.sethand'            ]         :=icanmanageCursor;

@@ -31,9 +31,9 @@ uses gossfold, gossmake, gossroot, {$ifdef gui}gossgui, gosstext,{$endif} {$ifde
 //##
 //## ==========================================================================================================================================================================================================================
 //## Library.................. app code (main.pas)
-//## Version.................. 2.00.7535 (+62)
+//## Version.................. 2.00.7540 (+67)
 //## Items.................... 2
-//## Last Updated ............ 30jul2026, 25jun2026, 18jun2026, 16jun2026, 14jun2026, 05jun2026, 02jun2026, 30may2026, 29may2026, 28may2026, 27may2026, 25may2026, 23may2026, 22may2026, 15may2026, 09may2026, 08may2026, 06may2026, 05may2026, 04may2026, 03may2026
+//## Last Updated ............ 05dec2026, 30jul2026, 25jun2026, 18jun2026, 16jun2026, 14jun2026, 05jun2026, 02jun2026, 30may2026, 29may2026, 28may2026, 27may2026, 25may2026, 23may2026, 22may2026, 15may2026, 09may2026, 08may2026, 06may2026, 05may2026, 04may2026, 03may2026
 //## Lines of Code............ 2,900
 //## Origin .................. Human generated and maintained
 //##
@@ -306,8 +306,8 @@ else if (xname='codepage')            then result:='1252'
 else if (xname='msix.tags')           then result:='-'//for Clyde - 31jan2026
 else if (xname='msstore.name')        then result:='BlaizMixedCursorCollection'//optional - overrides default name for Clyde - 15apr2026
 
-else if (xname='ver')                 then result:='2.00.7535'
-else if (xname='date')                then result:='30jul2026'
+else if (xname='ver')                 then result:='2.00.7540'
+else if (xname='date')                then result:='05dec2026'
 else if (xname='name')                then result:='MixedCursorCollection'
 else if (xname='web.name')            then result:='mixedcursorcollection'//used for website name
 else if (xname='des')                 then result:='Collection of mixed color animated and static cursor schemes'
@@ -1143,7 +1143,7 @@ begin
 if istarted then
    begin
 
-   setsettings( io__fromfilestr2( settingsFilename ) );
+   setsettings( io__fromfilestrb( settingsFilename ) );
 
    isettingsREF       :=settings;
 

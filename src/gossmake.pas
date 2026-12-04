@@ -6,7 +6,7 @@ interface
 {$ifdef gui2} {$define gui}  {$define jpeg} {$endif}
 {$ifdef gui} {$define snd} {$endif}
 {$ifdef con3} {$define con2} {$define net} {$define ipsec} {$endif}
-{$ifdef con2} {$define jpeg} {$endif}
+{$ifdef con2} {$define con} {$define jpeg} {$endif}//09oct2026
 {$ifdef WIN64}{$define 64bit}{$endif}
 {$ifdef fpc} {$mode delphi}{$define laz} {$define d3laz} {$undef d3} {$else} {$define d3} {$define d`3laz} {$undef laz} {$endif}
 uses gossroot, {$ifdef gui}gossgui, gosstext,{$endif} {$ifdef snd}gosssnd,{$endif} gosswin, gosswin2, gossio, gossimg, gossnet, gossfast, gossteps{$ifdef gamecore}, gossgame ,gamefiles{$endif};
@@ -31,21 +31,25 @@ uses gossroot, {$ifdef gui}gossgui, gosstext,{$endif} {$ifdef snd}gosssnd,{$endi
 //##
 //## ==========================================================================================================================================================================================================================
 //## Library.................. Dynamic content generators for interactive archive support
-//## Version.................. 1.00.2880 (+69)
+//## Version.................. 1.00.3010 (+89)
 //## Items.................... 11
-//## Last Updated ............ 30jul2026, 25jun2026, 18jun2026, 15jun2026, 14jun2026, 13jun2026, 12jun2026, 11jun2026, 08jun2026, 06jun2026
-//## Lines of Code............ 8,800+
+//## Last Updated ............ 05sep2026, 02sep2026, 30aug2026, 30jul2026, 25jun2026, 18jun2026, 15jun2026, 14jun2026, 13jun2026, 12jun2026, 11jun2026, 08jun2026, 06jun2026
+//## Lines of Code............ 10,200+
 //## Origin .................. Human generated and maintained
 //##
 //## main.pas ................ App specific code
 //## gossdat.pas ............. App specific icons and help documents
+//## gossdoc.pas ............. Multi-format document procs for decoding/encoding document formats
+//## gossepub.pas ............ EPUB generator
 //## gossfast.pas ............ FastDraw - rapid render graphic procs
-//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gamefiles.pas ........... Built-in file(s) for GameCore (optional)
+//## gossfold.pas ............ Virtual folder(s) and file viewer(s) for interactive archive support
+//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gossgui.pas ............. GUI management and controls
 //## gossimg.pas ............. Multi-format graphic procs for 8, 24 and 32 bit images with IO support
 //## gossio.pas .............. File IO and low level file/folder/disk/data format procs
 //## gossjpg.pas ............. JPEG IO (read/write jpeg image data via third party libraries)
+//## gossmake.pas ............ Dynamic content generators for interactive archive support
 //## gossnet.pas ............. Networking - ip filtering, socket management etc
 //## gossroot.pas ............ App startup and control (GUI, console and service)
 //## gosssnd.pas ............. Sound, audio, midi and midi based chimes
@@ -61,14 +65,14 @@ uses gossroot, {$ifdef gui}gossgui, gosstext,{$endif} {$ifdef snd}gosssnd,{$endi
 //## | tartfilter             | tobject            | 1.00.420  | 13jun2026   | Color pixel modifier - 08jun2026, 07jun2026, 06jun2026
 //## | tartbase               | tobject            | 1.00.830  | 12jun2026   | Dynamic image construction - 07jun2026, 06jun2026
 //## | tcursorbase            | tobject            | 1.00.670  | 13jun2026   | Dynamic cursor base class - 11jun2026
-//## | tcursordefault         | tcursorbase        | 1.00.140  | 30jul2026   | Dynamic standard cursor: supports standard, outline, and solid shapes - 13jun2026, 12jun2026, 11jun2026
+//## | tcursordefault         | tcursorbase        | 1.00.150  | 30aug2026   | Dynamic standard cursor: supports standard, outline, and solid shapes - 30jul2026, 13jun2026, 12jun2026, 11jun2026
 //## | tcursormodern          | tcursordefault     | 1.00.080  | 30jul2026   | Dynamic modern cursor: supports standard and solid shapes, outline disabled for now - 13jun2026, 12jun2026, 11jun2026
 //## | tmakebase              | tobject            | 1.00.201  | 13jun2026   | Generator base class - 06jun2026, 30may2026, 29may2026
 //## | tmaketest              | tmakebase          | 1.00.002  | 06jun2026   | Test generator - 29may2026
 //## | tmakecursor            | tobject            | 1.00.402  | 18jun2026   | Cursor generator - 15jun2026, 13jun2026, 06jun2026, 23may2026, 22may2026
 //## | tmakecursordefault     | tmakecursor        | 1.00.050  | 13jun2026   | Default cursor generator - 12jun2026, 11jun2026, 10jun2026
 //## | tmakecursormodern      | tmakecursordefault | 1.00.005  | 13jun2026   | Modern cursor generator - 12jun2026
-//## | tmakewallpaper         | tobject            | 1.00.011  | 06jun2026   | Wallpaper generator - 23may2026
+//## | tmakewallpaper         | tobject            | 1.00.111  | 02sep2026   | Wallpaper generator - 06jun2026, 23may2026
 //## ==========================================================================================================================================================================================================================
 //## Performance Note:
 //##
@@ -79,6 +83,54 @@ uses gossroot, {$ifdef gui}gossgui, gosstext,{$endif} {$ifdef snd}gosssnd,{$endi
 //## ==========================================================================================================================================================================================================================
 
 const
+
+   //wallpapers ----------------------------------------------------------------
+
+   //wallpaper color modifier
+   wcm_normal         =0;
+   wcm_hue0           =1;
+   wcm_hue1           =2;
+   wcm_hue2           =3;
+   wcm_hue3           =4;
+   wcm_hue4           =5;
+   wcm_hue5           =6;
+   wcm_hue6           =7;
+   wcm_hue7           =8;
+   wcm_hue8           =9;
+   wcm_hue9           =10;
+   wcm_hue10          =11;
+   wcm_hue11          =12;
+
+   wcm_pink           =13;
+   wcm_sweetblue      =14;
+   wcm_red            =15;
+   wcm_green          =16;
+   wcm_blue           =17;
+   wcm_yellow         =18;
+   wcm_sepia          =19;
+
+   wcm_invertR2       =20;
+   wcm_invertG2       =21;
+   wcm_invertB2       =22;
+   wcm_invertR        =23;
+   wcm_invertG        =24;
+   wcm_invertB        =25;
+   wcm_invertRGB      =26;
+
+   wcm_max            =26;
+
+   wem_mix1           ='a';
+   wem_mix2           ='b';
+   wem_mix3           ='c';
+   wem_mix4           ='d';
+   wem_mix5           ='e';
+   wem_skew1          ='f';
+   wem_skew2          ='g';
+   wem_skew3          ='h';
+
+
+
+   //cursors -------------------------------------------------------------------
 
    //common for all cursors
    cursor_minsize     =32;
@@ -322,6 +374,9 @@ type
    tartfilter         =class;
    tartbase           =class;
 
+
+   //cursors -------------------------------------------------------------------
+
    tcursorcolorset    =record
 
     edge              :longint32;//clnone=not set
@@ -381,6 +436,15 @@ type
 
     end;
 
+   tcustomwallpapereffects=record
+
+    changeId          :longint32;
+    mirror            :boolean;
+    pixelate          :longint32;//0=off
+    fade              :longint32;//0=off
+    brightness        :longint32;//0=off
+
+    end;
 
 
 {tartfilter}
@@ -499,7 +563,6 @@ type
 
 
 {tartbase}
-//1111111111111111
    tartbase=class(tobject)
    private
 
@@ -738,7 +801,7 @@ type
     procedure   on__filtersize(var x:longint32);                                                                                 override;
     procedure   on__load;                                                                                                        override;
     procedure   on__position(var v:tcursorpositionlist;var xmirror:boolean);                                                     override;
-    procedure   on__celldraw(const dcell32:tcommonimage;const cindex,ccount:longint32;var xmirror:boolean);                      override;
+    procedure   on__celldraw(const dcell32:tcommonimage;const cindex,ccount:longint32;var xmirror:boolean);                      override;//30aug2026
 
    end;
 
@@ -962,8 +1025,31 @@ type
 
 
 {tmakewallpaper}
+//9999999999999999999999999999
    tmakewallpaper=class(tobject)
    private
+
+    iname             :tdynamicinteger;
+    iwcm              :tdynamicinteger;//wallpaper color modifier (only 1)
+    iwemList          :string;
+    icount            :longint32;
+    ifuzzRandom       :tdynamicbyte;
+
+    function  xadjust(const s:tbasicimage;const xindex:longint32)                                     :boolean;
+    procedure xhue(const s:tbasicimage;const sw,sh:longint32;v:longint32);//02sep2026
+    procedure xtint(const s:tbasicimage;const sw,sh:longint32;const r,g,b:byte);
+    procedure xinvert(const s:tbasicimage;const sw,sh:longint32;const xmode:byte);
+    procedure xmix(const s:tbasicimage;const sw,sh:longint32;const xmode:byte);
+    procedure xskew(const s:tbasicimage;const sw,sh:longint32;const xmode:byte);
+    procedure xpixelate(const s:tbasicimage;const dsize:longint32);
+    procedure xbrightness(const s:tbasicimage;const sw,sh:longint32;xlevel:single);
+    procedure xfadeLR(const s:tbasicimage;const sw,sh:longint32;const xmode:byte);
+    procedure xfadeTB(const s:tbasicimage;const sw,sh:longint32;const xmode:byte);
+    function  find__wcm(const xindex:longint32)                                                       :longint32;
+    function  find__mirror                                                                            :boolean;
+    function  find__pixelateSize                                                                      :longint32;
+    function  find__fade                                                                              :longint32;
+    function  find__brightnessRatio                                                                   :single;
 
    public
 
@@ -971,10 +1057,18 @@ type
     constructor create; virtual;
     destructor destroy; override;
 
+    //make
+    procedure makelist(const xwemList:string);
+
     //file
-    function file__count:longint32;
+    function file__count                                                                           :longint32;
+    function file__name(const xindex:longint32)                                                    :string;
+    function file__size(const xindex:longint32)                                                    :longint32;
+    function file__size2(const xindex:longint32;var xisApproximate:boolean)                        :longint32;
+    function file__data(const xindex:longint32;const xdata:tstr8)                                  :boolean;
 
    end;
+
 
 const
    fast_arctan_min              =-199;
@@ -994,6 +1088,7 @@ var
    cursor_wantsize              :longint32=128;
 
    cursor_customcolors          :tcustomcursorcolors=( changeId:0; canEdit:false; canSpeed:false; infoInit:false; cf_index:0; statusCaching:false; );//25jun2026
+   wallpaper_customeffects      :tcustomwallpapereffects=( changeId:0; Mirror:false; Pixelate:0; Fade:0; Brightness:0; );//04sep2026
 
 
 //support procs ----------------------------------------------------------------
@@ -1006,6 +1101,9 @@ function mis__rotateFAST32(const s,d:tobject;const xshiftdeg:extended;const xenl
 
 function static__random(var xpos:longint32;const xval:longint32):longint32;
 procedure static__randomnewpos(var xpos:longint32;const xnewpos:longint32);
+
+function wem__name(const xcode:char):string;
+function wcm__name(const wcmCode:longint32):string;
 
 function int__cursorclass(const x:longint32):tcursorclass;
 function cursor__classname(const x:tcursorclass):string;
@@ -1043,13 +1141,91 @@ function cc__tepcolor(const xclass:tcursorclass;const xindex:longint32):longint3
 
 procedure cc__makeNameList;//creates cursor color code list and copies it to clipboard
 
+procedure wallpaper__customeffects_save;
+procedure wallpaper__customeffects_load;
+function  wallpaper__changed(var xlastChangeId:longint32)                                             :boolean;
+function  wallpaper__mirror                                                                           :boolean;
+procedure wallpaper__setmirror(const x:boolean);
+function  wallpaper__pixelate                                                                         :longint32;
+procedure wallpaper__setpixelate(const x:longint32);
+function  wallpaper__pixelatemax                                                                      :longint32;
+function  wallpaper__pixelateLabel(const xindex:longint32)                                            :string;
+function  wallpaper__fade                                                                             :longint32;
+procedure wallpaper__setfade(const x:longint32);
+function  wallpaper__fademax                                                                          :longint32;
+function  wallpaper__fadeLabel(const xindex:longint32)                                                :string;
+function  wallpaper__brightness                                                                       :longint32;
+function  wallpaper__brightnessRatio                                                                  :single;
+function  wallpaper__brightnessFindRatio(const xindex:longint32)                                      :single;
+procedure wallpaper__setbrightness(const x:longint32);
+function  wallpaper__brightnessmax                                                                    :longint32;
+function  wallpaper__brightnessLabel(const xindex:longint32)                                          :string;
+procedure wallpaper__alloff;
+
 
 implementation
 
-uses gossfold;
+uses gossfold, archiveFiles;
 
 
 //## support procs #############################################################
+
+function wem__name(const xcode:char):string;
+begin
+
+
+if      (xcode=wem_mix1)   then result:='mix1'
+else if (xcode=wem_mix2)   then result:='mix2'
+else if (xcode=wem_mix3)   then result:='mix3'
+else if (xcode=wem_mix4)   then result:='mix4'
+else if (xcode=wem_mix5)   then result:='mix5'
+else if (xcode=wem_skew1)  then result:='skew1'
+else if (xcode=wem_skew2)  then result:='skew2'
+else if (xcode=wem_skew3)  then result:='skew3'
+else                            result:='';
+
+end;
+
+function wcm__name(const wcmCode:longint32):string;
+begin
+
+case wcmCode of
+
+wcm_normal            :result:='normal';
+wcm_hue0              :result:='hue1';
+wcm_hue1              :result:='hue2';
+wcm_hue2              :result:='hue3';
+wcm_hue3              :result:='hue4';
+wcm_hue4              :result:='hue5';
+wcm_hue5              :result:='hue6';
+wcm_hue6              :result:='hue7';
+wcm_hue7              :result:='hue8';
+wcm_hue8              :result:='hue9';
+wcm_hue9              :result:='hue10';
+wcm_hue10             :result:='hue11';
+wcm_hue11             :result:='hue12';
+
+wcm_pink              :result:='pink';
+wcm_sweetblue         :result:='light-blue';
+wcm_red               :result:='red';
+wcm_green             :result:='green';
+wcm_blue              :result:='blue';
+wcm_yellow            :result:='yellow';
+wcm_sepia             :result:='sepia';
+
+wcm_invertR2          :result:='invert-red50%';
+wcm_invertG2          :result:='invert-green50%';
+wcm_invertB2          :result:='invert-blue50%';
+wcm_invertR           :result:='invert-red';
+wcm_invertG           :result:='invert-green';
+wcm_invertB           :result:='invert-blue';
+wcm_invertRGB         :result:='invert-rgb';
+
+else                   result:='';
+
+end;//case
+
+end;
 
 function int__cursorclass(const x:longint32):tcursorclass;
 begin
@@ -1749,12 +1925,256 @@ showtext('Color list copied to Clipboard');
 end;
 
 
+//wallpaper effects procs ------------------------------------------------------
+procedure wallpaper__customeffects_save;
+var
+   v                  :string;
+   p                  :longint32;
+
+   procedure b(const n:string;const x:boolean);
+   begin
+
+   v                  :=v + n + ': ' + bolstr(x) + #10;
+
+   end;
+
+   procedure i(const n:string;const x:longint32);
+   begin
+
+   v                  :=v + n + ': ' + intstr32(x) + #10;
+
+   end;
+
+begin
+
+//init
+v                               :='';
+
+//get
+b( 'mirror'     ,wallpaper__mirror     );
+i( 'pixelate'   ,wallpaper__pixelate   );
+i( 'fade'       ,wallpaper__fade       );
+i( 'brightness' ,wallpaper__brightness );
+
+//set
+io__tofilestr2( app__folderSettings(true) + 'wallpaper-customeffects.ini' , v );
+
+end;
+
+procedure wallpaper__customeffects_load;
+var
+   a                  :tvars8;
+   e                  :string;
+
+begin
+
+//defaults
+a                                         :=nil;
+
+try
+
+//init
+a                                         :=tvars8.create;
+a.fromfile( app__folderSettings(true) + 'wallpaper-customeffects.ini' ,e );
+
+//get
+wallpaper__setmirror    ( a.bdef( 'mirror'     ,false ) );
+wallpaper__setpixelate  ( a.idef( 'pixelate'   ,0     ) );
+wallpaper__setfade      ( a.idef( 'fade'       ,0     ) );
+wallpaper__setbrightness( a.idef( 'brightness' ,0     ) );
+
+except;end;
+
+//free
+freeobj(@a);
+
+end;
+
+function wallpaper__changed(var xlastChangeId:longint32):boolean;
+begin
+
+result      :=low__setint( xlastChangeId ,wallpaper_customeffects.changeId );
+
+end;
+
+function wallpaper__mirror:boolean;
+begin
+
+result      :=wallpaper_customeffects.mirror;
+
+end;
+
+procedure wallpaper__setmirror(const x:boolean);
+begin
+
+if low__setbol(wallpaper_customeffects.mirror,x) then rollid32( wallpaper_customeffects.changeId );
+
+end;
+
+function wallpaper__pixelate:longint32;
+begin
+
+result      :=wallpaper_customeffects.pixelate;
+
+end;
+
+function wallpaper__pixelateSize:longint32;
+begin
+
+case wallpaper_customeffects.pixelate of
+1   :result:=32;
+2   :result:=48;
+3   :result:=64;
+4   :result:=96;
+5   :result:=128;
+6   :result:=192;
+7   :result:=256;
+else result:=0;
+end;//case
+
+end;
+
+procedure wallpaper__setpixelate(const x:longint32);
+begin
+
+if low__setint( wallpaper_customeffects.pixelate ,frcrange32(x,0,wallpaper__pixelateMax) ) then rollid32( wallpaper_customeffects.changeId );
+
+end;
+
+function wallpaper__pixelatemax:longint32;
+begin
+
+result      :=7;
+
+end;
+
+function wallpaper__pixelateLabel(const xindex:longint32):string;
+begin
+
+case xindex of
+0    :result:='Off';
+1    :result:='32px';
+2    :result:='48px';
+3    :result:='64px';
+4    :result:='96px';
+5    :result:='128px';
+6    :result:='192px';
+7    :result:='256px';
+else  result:='Off';
+end;//case
+
+end;
+
+function wallpaper__fade:longint32;
+begin
+
+result      :=wallpaper_customeffects.fade;
+
+end;
+
+procedure wallpaper__setfade(const x:longint32);
+begin
+
+if low__setint( wallpaper_customeffects.fade ,frcrange32(x,0,wallpaper__fadeMax) ) then rollid32( wallpaper_customeffects.changeId );
+
+end;
+
+function wallpaper__fademax:longint32;
+begin
+
+result      :=8;
+
+end;
+
+function wallpaper__fadeLabel(const xindex:longint32):string;
+begin
+
+case xindex of
+0    :result:='Off';
+1    :result:='Left';
+2    :result:='Left+';
+3    :result:='Right';
+4    :result:='Right+';
+5    :result:='Top';
+6    :result:='Top+';
+7    :result:='Bottom';
+8    :result:='Bottom+';
+else  result:='Off';
+end;//case
+
+end;
+
+function wallpaper__brightness:longint32;
+begin
+
+result      :=wallpaper_customeffects.brightness;
+
+end;
+
+function wallpaper__brightnessRatio:single;
+begin
+
+result      :=wallpaper__brightnessFindRatio(wallpaper__brightness);
+
+end;
+
+function wallpaper__brightnessFindRatio(const xindex:longint32):single;
+begin
+
+case xindex of
+1   :result:=1.10;
+2   :result:=1.30;
+3   :result:=1.50;
+4   :result:=2.00;
+5   :result:=0.90;
+6   :result:=0.70;
+7   :result:=0.50;
+else result:=1.0;
+end;//case
+
+end;
+
+procedure wallpaper__setbrightness(const x:longint32);
+begin
+
+if low__setint( wallpaper_customeffects.brightness ,frcrange32(x,0,wallpaper__brightnessMax) ) then rollid32( wallpaper_customeffects.changeId );
+
+end;
+
+function wallpaper__brightnessmax:longint32;
+begin
+
+result      :=7;
+
+end;
+
+function wallpaper__brightnessLabel(const xindex:longint32):string;
+begin
+
+case xindex of
+0    :result:='Off';
+else  result:=k64(round( wallpaper__brightnessFindRatio(xindex) * 100 ))+'%';
+end;//case
+
+end;
+
+procedure wallpaper__alloff;
+begin
+
+wallpaper__setmirror( false );
+wallpaper__setfade( 0 );
+wallpaper__setpixelate( 0 );
+wallpaper__setbrightness( 0 );
+
+end;
+
+
 //## support procs #############################################################
 
 function static__random(var xpos:longint32;const xval:longint32):longint32;
 var
    p                  :longint32;
-   
+
 begin
 
 //init
@@ -2973,7 +3393,6 @@ else             setarea( area__make(0,0,0,0) );
 end;
 
 
-//11111111111111111111
 //## tartbase ##################################################################
 
 constructor tartbase.create;
@@ -3184,7 +3603,6 @@ else begin
 
 end;
 
-//11111111111111111111
 procedure tartbase.setRGBA(const cindex,dx,dy:longint32;const r,g,b,a:byte);
 begin
 
@@ -4860,7 +5278,7 @@ if not xicoMultiResolution__todata32( cindex ,icellcount ,dicon ,dPNG ,true ) th
 //add icon
 diconlist.addstr('icon');
 diconlist.addint4(dicon.len32);
-diconlist.addfast32(dicon);
+diconlist.addfast(dicon);
 
 end;//p
 
@@ -5137,7 +5555,7 @@ end;//p
 for p:=0 to pred(dcount) do
 begin
 
-xdata.addfast32( dlist[p] );
+xdata.addfast( dlist[p] );
 
 end;//p
 
@@ -5273,7 +5691,7 @@ if dpng or (dcell32.width>=257) or (dcell32.height>=257) then
       end;
 
    //store png
-   xdata.addfast32( dimg );
+   xdata.addfast( dimg );
 
    goto skipdone;
 
@@ -5311,8 +5729,8 @@ w4(0);//# of colors used
 w4(0);//# of important colors
 
 //.image data
-xdata.addfast32( dimg  );
-xdata.addfast32( dmask );
+xdata.addfast( dimg  );
+xdata.addfast( dmask );
 
 //successful
 skipdone:
@@ -6239,7 +6657,7 @@ if xhotspot then
 
 end;
 
-procedure tcursordefault.on__celldraw(const dcell32:tcommonimage;const cindex,ccount:longint32;var xmirror:boolean);
+procedure tcursordefault.on__celldraw(const dcell32:tcommonimage;const cindex,ccount:longint32;var xmirror:boolean);//30aug2026
 var
    dart                         :tartbase;
    c1                           :tcolor24;
@@ -6535,7 +6953,7 @@ if sparkle then
       begin
 
       art2.filter.copyfrom( dart.filter );
-      art2.draw5( dcell32 ,0 ,vlist[1].x ,vlist[1].y ,255 ,vlist[1].r ,false );
+      art2.draw5( dcell32 ,0 ,vlist[1].x ,vlist[1].y ,255 ,vlist[1].r ,xmirror );//fixed for mirror: 30aug2026
 
       end;
 
@@ -8798,6 +9216,7 @@ end;
 
 //## tmakewallpaper ############################################################
 
+//9999999999999999999999999999
 constructor tmakewallpaper.create;
 begin
 
@@ -8806,10 +9225,11 @@ if classnameis('tmakewallpaper') then track__inc(satOther,1);
 inherited create;
 
 //vars
-
-//controls
-
-//defaults
+icount                :=0;
+iname                 :=tdynamicinteger.create;
+iwcm                  :=tdynamicinteger.create;//(0)color modifier (1 only) + (1)mirror
+iwemList              :='';
+ifuzzRandom           :=nil;
 
 end;
 
@@ -8818,6 +9238,9 @@ begin
 try
 
 //vars
+freeobj(@iname);
+freeobj(@iwcm);
+freeobj(@ifuzzRandom);
 
 //self
 inherited destroy;
@@ -8826,12 +9249,1000 @@ if classnameis('tmakewallpaper') then track__inc(satOther,-1);
 except;end;
 end;
 
-function tmakewallpaper.file__count:longint32;
+procedure tmakewallpaper.makelist(const xwemList:string);
+var
+   p                  :longint32;
+   p2                 :longint32;
+   xdata              :pauto;
+   xdatalen           :longint32;
+   xorgsize           :longint32;
+   xcompressed        :boolean;
+   xpathname          :string;
+   dext               :string;
+   v                  :string;
+   c                  :char;
+
+   procedure xadd(const xnameIndex,xwcm:longint32);
+   var
+      i                         :longint32;
+      v                         :tint4;
+   begin
+
+   i                            :=iname.count;
+   iname.value[i]               :=xnameIndex;
+
+   v.val                        :=0;//clear
+   v.bytes[0]                   :=xwcm;           //byte0 stores color modifier
+
+   iwcm.value[i]                :=v.val;
+
+   end;
+
 begin
 
-result      :=0;
+//clear
+iname.clear;
+iwcm.clear;
+icount                :=0;
+iwemList              :=xwemList;
+
+
+//get
+for p:=0 to max32 do
+begin
+
+if archiveFiles.storage__findfile( p ,xdata ,xdatalen ,xorgSize ,xcompressed ,xpathname ) then
+   begin
+
+   //exclude system files that start with "." e.g. ".about.jpg"
+   if (strcopy1(xpathname,1,1)<>'.') then
+      begin
+
+      dext               :=io__readfileext_low( xpathname );
+
+      if (dext='jpg') or (dext='png') then
+         begin
+
+         //color adjusters
+         for p2:=0 to wcm_max do
+         begin
+
+         xadd( p ,p2 );
+
+         end;//p2
+
+         end;
+
+      end;
+
+   end
+
+else break;
+
+end;//p
+
+icount                :=iname.count;
 
 end;
 
+function tmakewallpaper.file__count:longint32;
+begin
+
+result      :=icount;
+
+end;
+
+function tmakewallpaper.file__name(const xindex:longint32):string;
+var
+   xdata              :pauto;
+   xdatalen           :longint32;
+   xorgsize           :longint32;
+   xcompressed        :boolean;
+   xpathname          :string;
+
+begin
+
+//defaults
+result                :='';
+
+//get
+if (xindex>=0) and (xindex<icount) and archiveFiles.storage__findfile( iname.value[xindex] ,xdata ,xdatalen ,xorgSize ,xcompressed ,xpathname ) then
+   begin
+
+   result             :=io__remlastext(xpathname)             +
+                        '_' + wcm__name( find__wcm(xindex) )  +
+                        '.' + io__extractfileext(xpathname);
+
+   end;
+
+end;
+
+function tmakewallpaper.file__size(const xindex:longint32):longint32;
+var
+   xisApproximate     :boolean;
+
+begin
+
+result                :=file__size2( xindex ,xisApproximate );
+
+end;
+
+function tmakewallpaper.find__wcm(const xindex:longint32):longint32;
+begin
+
+if (xindex>=0) and (xindex<icount) then result:=tint4(iwcm.value[xindex]).bytes[0]
+else                                    result:=wcm_normal;
+
+end;
+
+function tmakewallpaper.find__mirror:boolean;
+begin
+
+result      :=wallpaper__mirror;
+
+end;
+
+function tmakewallpaper.find__pixelateSize:longint32;
+begin
+
+result      :=wallpaper__pixelateSize;
+
+end;
+
+function tmakewallpaper.find__fade:longint32;
+begin
+
+result      :=wallpaper__fade;
+
+end;
+
+function tmakewallpaper.find__brightnessRatio:single;
+begin
+
+result      :=wallpaper__brightnessRatio;
+
+end;
+
+function tmakewallpaper.file__size2(const xindex:longint32;var xisApproximate:boolean):longint32;
+var
+   xdata              :pauto;
+   xdatalen           :longint32;
+   xorgsize           :longint32;
+   xcompressed        :boolean;
+   xpathname          :string;
+   dext               :string;
+
+begin
+
+//defaults
+result                :=0;
+xisApproximate        :=false;
+
+//get
+if (xindex>=0) and (xindex<icount) and archiveFiles.storage__findfile( iname.value[xindex] ,xdata ,xdatalen ,xorgSize ,xcompressed ,xpathname ) then
+   begin
+
+   //init
+   result             :=xorgSize;
+
+   //get
+   if (iwemlist<>'') or (find__wcm(xindex)<>wcm_normal) or find__mirror or (find__pixelateSize>=1) or (find__brightnessRatio<>1.0) or (find__fade>=1) then
+      begin
+
+      xisApproximate  :=true;
+      dext            :=io__extractfileext(xpathname);
+
+      if strmatch(dext,'jpg') or strmatch(dext,'jif') or strmatch(dext,'jpeg') then
+         begin
+
+         result          :=round32( result * 1.90 );
+
+         end;
+
+      end;
+
+   end;
+
+end;
+
+function tmakewallpaper.file__data(const xindex:longint32;const xdata:tstr8):boolean;
+var
+   a                  :tstr8;
+   b                  :tbasicimage;
+   pdata              :pauto;
+   xdatalen           :longint32;
+   xorgsize           :longint32;
+   xcompressed        :boolean;
+   xpathname          :string;
+   e                  :string;
+   dext               :string;
+
+begin
+
+//defaults
+result                :=false;
+a                     :=nil;
+b                     :=nil;
+
+try
+
+//get
+if str__ok(@xdata) and (xindex>=0) and (xindex<icount) and archiveFiles.storage__findfile( iname.value[xindex] ,pdata ,xdatalen ,xorgSize ,xcompressed ,xpathname ) then
+   begin
+
+   //init
+   a     :=rescache__newStr8;
+   dext  :=strlow( io__extractfileext(xpathname) );
+
+   //get
+   if a.addrec( pdata ,xdatalen ) and ( (not xcompressed) or low__decompress(@a) ) then
+      begin
+
+      //no adjustment
+      if (iwemlist='') and (find__wcm(xindex)=wcm_normal) and (not find__mirror) and (find__pixelateSize<=0) and (find__brightnessRatio=1.0) and (find__fade=0) then
+         begin
+
+         xdata.clear;
+         xdata.addfast( a );
+
+         result       :=true;
+
+         end
+
+      //perform adjustment
+      else begin
+
+         //init
+         b            :=misimg32(1,1);
+
+         //get and adjust
+         if mis__fromdata( b ,@a ,e ) and xadjust( b ,xindex ) then
+            begin
+
+            //convert
+            if (dext='jpg') or (dext='jif') or (dext='jpeg') then
+               begin
+
+               result    :=mis__todata2( b ,@xdata ,'jpg' ,ia__iadd64('',ia_quality100,[95]) ,e );//90% for fast high quality - 02sep2026
+
+               end
+
+            else begin
+
+               result    :=mis__todata2( b ,@xdata ,dext ,'' ,e );
+
+               end;
+
+            end;
+
+         end;
+
+      end;
+
+   end;
+
+except;end;
+
+//free
+rescache__delStr8( @a );
+freeobj(@b);
+
+//clear on error
+if not result then str__clear(@xdata);
+
+end;
+
+function tmakewallpaper.xadjust(const s:tbasicimage;const xindex:longint32):boolean;
+label
+   skipend;
+
+var
+   stemp              :tbasicimage;
+   p                  :longint32;
+   v                  :char;
+   sw                 :longint32;
+   sh                 :longint32;
+   int1               :longint32;
+   c                  :char;
+   xonce              :boolean;
+
+begin
+
+//defaults
+result                :=false;
+stemp                 :=nil;
+xonce                 :=true;
+
+//check
+if (xindex<0) or (xindex>=icount) then exit;
+if not misok32(s,sw,sh)           then exit;
+
+
+//effect modifiers (pre-processing) --------------------------------------------
+
+//mirror
+if find__mirror then mis__mirror82432( s );
+
+//mixers
+for p:=1 to low__len32(iwemlist) do
+begin
+
+c                     :=iwemlist[ p - 1 + stroffset ];
+
+//.pre-pixelate
+if (c>=wem_mix1) and (c<=wem_mix5) then
+   begin
+
+   if xonce then
+      begin
+
+      xonce:=false;
+      if (find__pixelateSize>=1) then xpixelate( s ,find__pixelateSize );
+
+      end;
+
+   end;
+
+if      (c=wem_mix1)   then   xmix( s ,sw ,sh ,0 )
+else if (c=wem_mix2)   then   xmix( s ,sw ,sh ,1 )
+else if (c=wem_mix3)   then   xmix( s ,sw ,sh ,2 )
+else if (c=wem_mix4)   then   xmix( s ,sw ,sh ,3 )
+else if (c=wem_mix5)   then   xmix( s ,sw ,sh ,4 )
+else if (c=wem_skew1)  then   xskew( s ,sw ,sh ,0 )
+else if (c=wem_skew2)  then   xskew( s ,sw ,sh ,1 )
+else if (c=wem_skew3)  then   xskew( s ,sw ,sh ,2 );
+
+end;//p
+
+//post-pixelate
+if xonce then
+   begin
+
+   xonce:=false;
+   if (find__pixelateSize>=1) then xpixelate( s ,find__pixelateSize );
+
+   end;
+
+
+//color modifiers --------------------------------------------------------------
+case find__wcm(xindex) of
+wcm_normal            :;//nil
+wcm_hue0              :xhue( s ,sw ,sh ,1  );
+wcm_hue1              :xhue( s ,sw ,sh ,2  );
+wcm_hue2              :xhue( s ,sw ,sh ,3  );
+wcm_hue3              :xhue( s ,sw ,sh ,4  );
+wcm_hue4              :xhue( s ,sw ,sh ,5  );
+wcm_hue5              :xhue( s ,sw ,sh ,6  );
+wcm_hue6              :xhue( s ,sw ,sh ,7  );
+wcm_hue7              :xhue( s ,sw ,sh ,8  );
+wcm_hue8              :xhue( s ,sw ,sh ,9  );
+wcm_hue9              :xhue( s ,sw ,sh ,10 );
+wcm_hue10             :xhue( s ,sw ,sh ,11 );
+wcm_hue11             :xhue( s ,sw ,sh ,12 );
+
+wcm_pink              :xtint( s ,sw ,sh ,255 ,018 ,171 );
+wcm_sweetblue         :xtint( s ,sw ,sh ,102 ,215 ,255 );
+wcm_red               :xtint( s ,sw ,sh ,255 ,000 ,000 );
+wcm_green             :xtint( s ,sw ,sh ,000 ,255 ,000 );
+wcm_blue              :xtint( s ,sw ,sh ,000 ,000 ,255 );
+wcm_yellow            :xtint( s ,sw ,sh ,255 ,255 ,000 );
+wcm_sepia             :xtint( s ,sw ,sh ,222 ,185 ,130 );
+
+wcm_invertR           :xinvert( s ,sw ,sh ,0 );
+wcm_invertG           :xinvert( s ,sw ,sh ,1 );
+wcm_invertB           :xinvert( s ,sw ,sh ,2 );
+
+wcm_invertR2          :xinvert( s ,sw ,sh ,3 );
+wcm_invertG2          :xinvert( s ,sw ,sh ,4 );
+wcm_invertB2          :xinvert( s ,sw ,sh ,5 );
+
+wcm_invertRGB         :xinvert( s ,sw ,sh ,6 );
+
+end;//case
+
+
+//effect modifiers (post-processing) -------------------------------------------
+
+//brightness
+if (find__brightnessRatio<>1.0) then xbrightness( s ,sw ,sh ,find__brightnessRatio );
+
+//fade
+case find__fade of
+1:xfadeLR( s ,sw ,sh ,0 );//left
+2:xfadeLR( s ,sw ,sh ,1 );//left
+3:xfadeLR( s ,sw ,sh ,2 );//right
+4:xfadeLR( s ,sw ,sh ,3 );//right
+5:xfadeTB( s ,sw ,sh ,0 );//top
+6:xfadeTB( s ,sw ,sh ,1 );//top
+7:xfadeTB( s ,sw ,sh ,2 );//bottom
+8:xfadeTB( s ,sw ,sh ,3 );//bottom
+end;//case
+
+
+//successful
+result                :=true;
+skipend:
+
+//free
+freeobj(@stemp);
+
+end;
+
+procedure tmakewallpaper.xhue(const s:tbasicimage;const sw,sh:longint32;v:longint32);//02sep2026
+var
+   sr                 :pcolorrow32;
+   sy                 :longint32;
+   sx                 :longint32;
+   xpertMode          :longint32;
+   xpert              :single;
+   dpert              :single;
+   sc                 :tcolor32;
+   t                  :longint32;
+
+
+begin
+
+//range
+v                     :=frcrange32( v, 1, 13 );
+xpert                 :=v/13;
+
+if (xpert>=1.0) then exit
+
+else if (xpert<=0.33) then
+   begin
+
+   xpertMode          :=0;
+   dpert              :=(xpert - 0.00) * 3;//for 1.0
+
+   end
+
+else if (xpert<=0.66) then
+   begin
+
+   xpertMode          :=1;
+   dpert              :=(xpert - 0.33) * 3;//for 1.0
+
+   end
+
+else begin
+
+   xpertMode          :=2;
+   dpert              :=(xpert - 0.66) * 3;//for 1.0
+
+   end;
+
+//get
+for sy:=0 to pred(sh) do
+begin
+
+if not misscan32(s,sy,sr) then exit;
+
+for sx:=0 to pred(sw) do
+begin
+
+
+sc                 :=sr[sx];
+
+
+case xpertMode of
+
+0:begin//0.00 .. 0.33
+
+   sr[sx].r        :=round( (sc.r-(dpert*sc.r)) + (sc.g*dpert)  );//r -> g
+   sr[sx].g        :=round( (sc.g-(dpert*sc.g)) + (sc.b*dpert)  );//g -> b
+   sr[sx].b        :=round( (sc.b-(dpert*sc.b)) + (sc.r*dpert)  );//b -> r
+
+   end;
+
+1:begin//0.34 .. 0.66
+
+   sr[sx].r        :=round( (sc.g-(dpert*sc.g)) + (sc.b*dpert) );//g -> b
+   sr[sx].g        :=round( (sc.b-(dpert*sc.b)) + (sc.r*dpert) );//b -> r
+   sr[sx].b        :=round( (sc.r-(dpert*sc.r)) + (sc.g*dpert) );//r -> g
+
+   end;
+
+2:begin//0.67 .. 1.00
+
+   sr[sx].r        :=round( (sc.b-(dpert*sc.b)) + (sc.r*dpert) );//b -> r
+   sr[sx].g        :=round( (sc.r-(dpert*sc.r)) + (sc.g*dpert) );//r -> g
+   sr[sx].b        :=round( (sc.g-(dpert*sc.g)) + (sc.b*dpert) );//g -> b
+
+   end;
+
+end;//case
+
+
+end;//sx
+
+end;//sy
+
+end;
+
+procedure tmakewallpaper.xtint(const s:tbasicimage;const sw,sh:longint32;const r,g,b:byte);
+var
+   sr                 :pcolorrow32;
+   sy                 :longint32;
+   sx                 :longint32;
+   sc                 :tcolor32;
+
+begin
+
+//get
+for sy:=0 to pred(sh) do
+begin
+
+if not misscan32(s,sy,sr) then exit;
+
+for sx:=0 to pred(sw) do
+begin
+
+
+sc                    :=sr[sx];
+
+if (sc.g>sc.r) then sc.r:=sc.g;
+if (sc.b>sc.r) then sc.r:=sc.b;
+
+sr[sx].r              :=(sc.r * r) shr 8;
+sr[sx].g              :=(sc.r * g) shr 8;
+sr[sx].b              :=(sc.r * b) shr 8;
+
+
+end;//sx
+
+end;//sy
+
+end;
+
+procedure tmakewallpaper.xinvert(const s:tbasicimage;const sw,sh:longint32;const xmode:byte);
+var
+   sr                 :pcolorrow32;
+   sy                 :longint32;
+   sx                 :longint32;
+
+begin
+
+//get
+for sy:=0 to pred(sh) do
+begin
+
+if not misscan32(s,sy,sr) then exit;
+
+case xmode of
+
+0:for sx:=0 to pred(sw) do sr[sx].r:=255-sr[sx].r;
+1:for sx:=0 to pred(sw) do sr[sx].g:=255-sr[sx].g;
+2:for sx:=0 to pred(sw) do sr[sx].b:=255-sr[sx].b;
+3:for sx:=0 to pred(sw) do sr[sx].r:=( sr[sx].r + (255-sr[sx].r) ) shr 2;
+4:for sx:=0 to pred(sw) do sr[sx].g:=( sr[sx].g + (255-sr[sx].g) ) shr 2;
+5:for sx:=0 to pred(sw) do sr[sx].b:=( sr[sx].b + (255-sr[sx].b) ) shr 2;
+6:begin
+
+   for sx:=0 to pred(sw) do
+   begin
+
+   sr[sx].r:=255-sr[sx].r;
+   sr[sx].g:=255-sr[sx].g;
+   sr[sx].b:=255-sr[sx].b;
+
+   end;
+
+   end;
+
+end;//case
+
+end;//sy
+
+end;
+
+procedure tmakewallpaper.xmix(const s:tbasicimage;const sw,sh:longint32;const xmode:byte);
+var
+   sr                 :pcolorrow32;
+   sy                 :longint32;
+   sx                 :longint32;
+   v                  :longint32;
+   l                  :longint32;
+   c                  :tcolor32;
+
+begin
+
+//get
+for sy:=0 to pred(sh) do
+begin
+
+if not misscan32(s,sy,sr) then exit;
+
+case xmode of
+
+0:begin//red
+
+   for sx:=0 to pred(sw) do
+   begin
+
+   v        :=round( sr[sx].r * 1.2 );
+
+   if (v>255) then v:=255;
+
+   sr[sx].r :=v;
+
+   case v of
+   0..128  :sr[sx].g:=sr[sx].g div 2;
+   else     sr[sx].b:=sr[sx].b div 2;
+   end;//case
+
+   end;//sx
+
+   end;
+
+1:begin//green
+
+   for sx:=0 to pred(sw) do
+   begin
+
+   v        :=round( sr[sx].g * 1.2 );
+
+   if (v>255) then v:=255;
+
+   sr[sx].g :=v;
+
+   case v of
+   0..128  :sr[sx].b:=sr[sx].b div 2;
+   else     sr[sx].r:=sr[sx].r div 2;
+   end;//case
+
+   end;//sx
+
+   end;
+
+2:begin//blue
+
+   for sx:=0 to pred(sw) do
+   begin
+
+   v        :=round( sr[sx].b * 1.2 );
+
+   if (v>255) then v:=255;
+
+   sr[sx].b :=v;
+
+   case v of
+   0..128  :sr[sx].r:=sr[sx].r div 2;
+   else     sr[sx].g:=sr[sx].g div 2;
+   end;//case
+
+   end;//sx
+
+   end;
+
+3:begin
+
+   for sx:=0 to pred(sw) do
+   begin
+
+   c        :=sr[sx];
+
+   if low__iseven(sx) then
+      begin
+
+      sr[sx].r   :=c.g;
+      sr[sx].g   :=c.b;
+      sr[sx].b   :=c.r;
+
+      end
+   else begin
+
+      sr[sx].r   :=c.b;
+      sr[sx].g   :=c.r;
+      sr[sx].b   :=c.g;
+
+      end;
+
+   end;//sx
+
+   end;
+
+4:begin
+
+   for sx:=0 to pred(sw) do
+   begin
+
+   c        :=sr[sx];
+
+   if low__iseven(sx) then
+      begin
+
+      sr[sx].r   :=c.g;
+      sr[sx].g   :=c.r;
+//      sr[sx].b   :=c.b;
+
+      end
+   else begin
+
+      sr[sx].r   :=c.b;
+      sr[sx].g   :=c.g;
+      sr[sx].b   :=c.r;
+
+      end;
+
+   end;//sx
+
+   end;
+
+end;//case
+
+end;//sy
+
+end;
+
+procedure tmakewallpaper.xskew(const s:tbasicimage;const sw,sh:longint32;const xmode:byte);
+const
+   xlimit             =6;
+
+var
+   lr                 :pcolorrow32;
+   sr                 :pcolorrow32;
+   sy                 :longint32;
+   sx                 :longint32;
+   dx                 :longint32;
+   v                  :longint32;
+
+begin
+
+//auto-create and fill
+if (ifuzzRandom=nil) then ifuzzRandom:=tdynamicbyte.create;
+
+if (sh>ifuzzRandom.count) then
+   begin
+
+   for sx:=ifuzzRandom.count to sh do ifuzzRandom.value[sx]:=random(xlimit);
+
+   end;
+
+//init
+case xmode of
+0   :v:=1;
+1   :v:=2;
+2   :v:=4;
+else v:=1;
+end;//case
+
+//get
+for sy:=0 to pred(sh) do
+begin
+
+if not misscan32(s,sy,sr) then exit;
+
+if (sy>=1) then
+   begin
+
+   //init
+   dx       :=ifuzzRandom.value[sy] * v;
+   if (sx>=sw) then sx:=pred(sw);
+
+   //get
+   for sx:=0 to pred(sw) do
+   begin
+
+   if (dx<pred(sw)) then inc(dx);
+
+   lr[sx]   :=sr[dx];
+
+   end;//sx
+
+   end;
+
+lr          :=sr;
+
+end;//sy
+
+end;
+
+procedure tmakewallpaper.xpixelate(const s:tbasicimage;const dsize:longint32);
+var
+   d                  :tbasicimage;
+
+begin
+
+//check
+if (dsize<=0) then exit;
+
+//defaults
+d                     :=nil;
+
+try
+//init
+d                     :=misimg32( frcmin32(misw(s) div dsize,1), frcmin32(mish(s) div dsize,1) );
+
+//s -> d
+mis__copyfast(maxarea,misarea(s),0,0,misw(d),mish(d),s,d);
+
+//d -> s
+mis__copyfast2(maxarea,misarea(d),0,0,misw(s),mish(s),d,s,100);
+
+except;end;
+
+//free
+freeobj(@d);
+
+end;
+
+procedure tmakewallpaper.xbrightness(const s:tbasicimage;const sw,sh:longint32;xlevel:single);
+var
+   sr                 :pcolorrow32;
+   sy                 :longint32;
+   sx                 :longint32;
+   v                  :longint32;
+
+begin
+
+//range
+if      (xlevel< 0.1) then xlevel:=0.1
+else if (xlevel>10.0) then xlevel:=10.0
+else if (xlevel= 1.0) then exit;//nothing to do
+
+//get
+for sy:=0 to pred(sh) do
+begin
+
+if not misscan32(s,sy,sr) then exit;
+
+for sx:=0 to pred(sw) do
+begin
+
+//.r
+v                     :=round( xlevel * sr[sx].r );
+if (v>255) then v     :=255;
+sr[sx].r              :=v;
+
+//.g
+v                     :=round( xlevel * sr[sx].g );
+if (v>255) then v     :=255;
+sr[sx].g              :=v;
+
+//.b
+v                     :=round( xlevel * sr[sx].b );
+if (v>255) then v     :=255;
+sr[sx].b              :=v;
+
+end;//sx
+
+end;//sy
+
+end;
+
+procedure tmakewallpaper.xfadeLR(const s:tbasicimage;const sw,sh:longint32;const xmode:byte);
+var
+   sr                 :pcolorrow32;
+   sy                 :longint32;
+   sx                 :longint32;
+   xpert              :single;
+
+begin
+
+//get
+for sy:=0 to pred(sh) do
+begin
+
+if not misscan32(s,sy,sr) then exit;
+
+case xmode of
+
+0:begin//left (black) -> right (color)
+
+   for sx:=0 to pred(sw) do
+   begin
+
+   xpert              :=(sx / sw) * 2;
+
+   if      (xpert>1) then xpert:=1
+   else if (xpert<0.25) then xpert:=0.25;
+
+   sr[sx].r           :=round( sr[sx].r * xpert );
+   sr[sx].g           :=round( sr[sx].g * xpert );
+   sr[sx].b           :=round( sr[sx].b * xpert );
+
+   end;//sx
+
+   end;
+
+1:begin//left (black) -> right (color)
+
+   for sx:=0 to pred(sw) do
+   begin
+
+   xpert              :=(sx / sw);
+
+   sr[sx].r           :=round( sr[sx].r * xpert );
+   sr[sx].g           :=round( sr[sx].g * xpert );
+   sr[sx].b           :=round( sr[sx].b * xpert );
+
+   end;//sx
+
+   end;
+
+2:begin//left (color) -> right (black)
+
+   for sx:=0 to pred(sw) do
+   begin
+
+   xpert              :=(( pred(sw) - sx ) / sw) * 2;
+
+   if      (xpert>1) then xpert:=1
+   else if (xpert<0.25) then xpert:=0.25;
+
+   sr[sx].r           :=round( sr[sx].r * xpert );
+   sr[sx].g           :=round( sr[sx].g * xpert );
+   sr[sx].b           :=round( sr[sx].b * xpert );
+
+   end;//sx
+
+   end;
+
+3:begin//left (color) -> right (black)
+
+   for sx:=0 to pred(sw) do
+   begin
+
+   xpert              :=(( pred(sw) - sx ) / sw);
+
+   sr[sx].r           :=round( sr[sx].r * xpert );
+   sr[sx].g           :=round( sr[sx].g * xpert );
+   sr[sx].b           :=round( sr[sx].b * xpert );
+
+   end;//sx
+
+   end;
+
+end;//case
+
+end;//sy
+
+end;
+
+procedure tmakewallpaper.xfadeTB(const s:tbasicimage;const sw,sh:longint32;const xmode:byte);
+var
+   sr                 :pcolorrow32;
+   sy                 :longint32;
+   sx                 :longint32;
+   xpert              :single;
+
+begin
+
+//get
+for sy:=0 to pred(sh) do
+begin
+
+if not misscan32(s,sy,sr) then exit;
+
+case xmode of
+0:xpert               :=(sy / sh) * 2;//top (black) -> bottom (color)
+1:xpert               :=(sy / sh);//top (black) -> bottom (color)
+2:xpert               :=(( pred(sh) - sy ) / sh) * 2;//top (color) -> bottom (black)
+3:xpert               :=(( pred(sh) - sy ) / sh);//top (color) -> bottom (black)
+end;//case
+
+case xmode of
+
+0,2:begin
+
+   if      (xpert>1) then xpert:=1
+   else if (xpert<0.25) then xpert:=0.25;
+
+   end;
+
+end;//case
+
+for sx:=0 to pred(sw) do
+begin
+
+sr[sx].r           :=round( sr[sx].r * xpert );
+sr[sx].g           :=round( sr[sx].g * xpert );
+sr[sx].b           :=round( sr[sx].b * xpert );
+
+end;//sx
+
+end;//sy
+
+end;
 
 end.
