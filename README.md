@@ -1,4 +1,4 @@
-# MixedCursorCollection
+# MixedCursorCollection v2.0.7540 / 05dec2026 / MIT License
 771,000 animated and static cursor schemes and cursors in red, green, blue, yellow, aqua, orange, purple, pink, white, grey, black, brown, rainbow, and custom color.
 
 <img src="images/mixedcursorcollection-screenshot.jpg">
@@ -46,7 +46,7 @@ The optimal mouse pointer size to view/use these cursors at is size 7 for large 
 * 64-bit compilation in Lazarus 4.4/4.6 (functional/work in progress)
    
 # Download
-Download <a href="src/mixedcursorcollection.exe">mixedcursorcollection.exe</a> or from the "<a href="bin/">bin</a>" or "<a href="src/">src</a>" folders above - for Microsoft Windows, and Linux/MacOS via Wine.
+Download <a href="https://github.com/blaiz2023/MixedCursorCollection/releases">Mixed Cursor Collection</a> for Microsoft Windows, and Linux/MacOS via Wine.
 
 # Images
 <img src="images/mixedcursorcollection-screenshot2.jpg">
